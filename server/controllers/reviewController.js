@@ -1,4 +1,5 @@
 // Reviews: travellers write them for completed bookings, partners reply, admins moderate.
+import mongoose from 'mongoose'
 import Review from '../models/Review.js'
 import Booking from '../models/Booking.js'
 import Package from '../models/Package.js'
@@ -43,6 +44,8 @@ export async function listMyReviews(req, res) {
 
 // POST /api/reviews  { bookingId, rating, title?, comment } — created as "pending" for moderation
 export async function createReview(req, res) {
+  // Only a real id may reach the query (a JSON object would act as a filter, e.g. {"$ne": null}).
+  if (!mongoose.isValidObjectId(req.body.bookingId)) throw httpError(404, 'Booking not found.')
   const booking = await Booking.findOne({ _id: req.body.bookingId, traveller: req.user._id })
   if (!booking) throw httpError(404, 'Booking not found.')
   if (booking.status !== 'completed') throw httpError(409, 'You can review a trip only after it is completed.')

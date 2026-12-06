@@ -2,6 +2,7 @@
 // server.js imports this and starts it.
 import express from 'express'
 import cors from 'cors'
+import helmet from 'helmet'
 
 import authRoutes from './routes/authRoutes.js'
 import userRoutes from './routes/userRoutes.js'
@@ -24,7 +25,11 @@ const app = express()
 //    visitor's real address, so the sign-in rate limiter counts each visitor separately. Off locally.
 if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1)
 
-// 1. Allow the React app (and only it) to call this API from the browser.
+// 1. Security headers (helmet): no MIME sniffing, no framing, strict referrer policy, HSTS in production,
+//    and a strict Content-Security-Policy. This server only ever sends JSON, never HTML pages.
+app.use(helmet())
+
+// 1b. Allow the React app (and only it) to call this API from the browser.
 //    CLIENT_URL may list several addresses separated by commas (e.g. local + Vercel).
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((url) => url.trim())
 app.use(cors({ origin: allowedOrigins }))

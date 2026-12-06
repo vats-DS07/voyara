@@ -49,6 +49,9 @@ const bookingSchema = new mongoose.Schema(
       ),
     ],
     idempotencyKey: { type: String }, // one per checkout attempt, stops double submits
+    // Set while a demo payment is being processed, so two simultaneous payment requests for the SAME
+    // booking cannot both reserve seats (see paymentController.payMock). Cleared when it finishes.
+    paymentLockedAt: { type: Date },
   },
   { timestamps: true, toJSON: { versionKey: false } },
 )

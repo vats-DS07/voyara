@@ -2,7 +2,7 @@ import crypto from 'crypto'
 import User from '../models/User.js'
 import Settings from '../models/Settings.js'
 import httpError, { throwIfErrors } from '../utils/httpError.js'
-import { authResponse } from '../utils/token.js'
+import { authResponse, signToken } from '../utils/token.js'
 import { notifyAdmins, logActivity } from '../utils/notify.js'
 import { text, lengthOf, isEmail, isStrongPassword } from '../utils/validators.js'
 
@@ -51,7 +51,8 @@ export async function register(req, res) {
 // POST /api/auth/login  { email, password }
 export async function login(req, res) {
   const { email, password } = req.body
-  if (!isEmail(email) || !password) throw httpError(400, 'Enter your email and password.')
+  // typeof check: a JSON object or number as "password" must not reach bcrypt (it would throw → 500).
+  if (!isEmail(email) || typeof password !== 'string' || !password) throw httpError(400, 'Enter your email and password.')
 
   // The password hash is excluded by default, so ask for it explicitly here.
   const user = await User.findOne({ email: text(email).toLowerCase() }).select('+password')
@@ -101,6 +102,7 @@ export async function resetPassword(req, res) {
   }).select('+passwordResetToken +passwordResetExpires')
 
   if (!user) throw httpError(400, 'This reset link is invalid or has expired. Request a new one.')
+  // (The pre-save hook records passwordChangedAt, so every older login token stops working.)
   if (!isStrongPassword(req.body.password)) {
     throw httpError(400, 'Use at least 8 characters with a letter and a number.', { password: PASSWORD_RULE })
   }
@@ -119,7 +121,7 @@ export async function changePassword(req, res) {
   const { currentPassword, newPassword } = req.body
   const user = await User.findById(req.user._id).select('+password')
 
-  if (!currentPassword || !(await user.matchPassword(currentPassword))) {
+  if (typeof currentPassword !== 'string' || !currentPassword || !(await user.matchPassword(currentPassword))) {
     throw httpError(401, 'Your current password is incorrect.', { currentPassword: 'This is not your current password.' })
   }
   if (!isStrongPassword(newPassword)) {
@@ -130,8 +132,9 @@ export async function changePassword(req, res) {
   }
 
   user.password = newPassword
-  await user.save()
+  await user.save() // also sets passwordChangedAt → tokens issued before now stop working
   await logActivity(user._id, 'Changed password')
 
-  res.json({ message: 'Password changed.' })
+  // Send a fresh token so THIS browser stays signed in; every other session is signed out.
+  res.json({ message: 'Password changed. Other devices have been signed out.', token: signToken(user) })
 }

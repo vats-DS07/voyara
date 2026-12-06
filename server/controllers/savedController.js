@@ -1,4 +1,5 @@
 // Saved destinations and packages (the heart button).
+import mongoose from 'mongoose'
 import SavedItem from '../models/SavedItem.js'
 import Destination from '../models/Destination.js'
 import Package from '../models/Package.js'
@@ -10,6 +11,8 @@ const TYPES = ['destination', 'package']
 /** Check that itemType is valid and the item exists. */
 async function checkItem(itemType, itemId) {
   if (!TYPES.includes(itemType)) throw httpError(400, 'Choose a destination or a package.')
+  // Only a real id may reach a query: a JSON object such as {"$ne": null} would otherwise act as a filter.
+  if (!mongoose.isValidObjectId(itemId)) throw httpError(404, 'That item no longer exists.')
   const Model = itemType === 'destination' ? Destination : Package
   if (!(await Model.exists({ _id: itemId }))) throw httpError(404, 'That item no longer exists.')
 }

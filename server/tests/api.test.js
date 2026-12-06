@@ -158,7 +158,13 @@ async function part3() {
   r=await api('GET','/partner/bookings',undefined,S.pt); ok('unpaid booking hidden from partner list', r.s===200&&!r.b.data.some(b=>b._id===b1._id), r.b&&r.b.total);
   r=await api('POST','/payments/mock',{bookingId:b1._id,outcome:'failure'},S.tt); ok('mock payment failure → 402, still pending', r.s===402, r);
   r=await api('POST','/payments/mock',{bookingId:b1._id,outcome:'success'},S.t3); ok('cannot pay someone else\'s booking (404)', r.s===404, r);
-  r=await api('POST','/payments/mock',{bookingId:b1._id,outcome:'success'},S.tt); ok('mock payment success → requested, payment MOCK paid', r.s===200&&r.b.data.status==='requested'&&r.b.data.payment.status==='paid'&&r.b.data.payment.method==='MOCK'&&r.b.data.payment.transactionId.startsWith('MOCK-'), r.b);
+  r=await api('POST','/payments/mock',{bookingId:b1._id,outcome:'maybe'},S.tt); ok('unknown payment outcome → 400', r.s===400&&r.b.errors?.outcome, r.b);
+  r=await api('POST','/payments/mock',{bookingId:{$ne:null},outcome:'success'},S.tt); ok('object as bookingId → 404 (no query injection)', r.s===404, r);
+  // Two payment requests for the SAME booking at the same moment: exactly one may succeed.
+  const [pa,pb]=await Promise.all([api('POST','/payments/mock',{bookingId:b1._id,outcome:'success'},S.tt),api('POST','/payments/mock',{bookingId:b1._id,outcome:'success'},S.tt)]);
+  ok('RACE: same booking paid twice at once → one 200, one 409', [pa.s,pb.s].sort().join()==='200,409', [pa.s,pb.s,pa.b?.message,pb.b?.message]);
+  r=pa.s===200?pa:pb;
+  ok('mock payment success → requested, payment MOCK paid', r.s===200&&r.b.data.status==='requested'&&r.b.data.payment.status==='paid'&&r.b.data.payment.method==='MOCK'&&r.b.data.payment.transactionId.startsWith('MOCK-')&&!r.b.data.paymentLockedAt, r.b);
   r=await api('POST','/payments/mock',{bookingId:b1._id,outcome:'success'},S.tt); ok('paying twice → 409', r.s===409, r);
   r=await api('GET','/packages/'+S.kslug); ok('seats reserved: seatsLeft 1', r.b.data.departures[0].seatsLeft===1&&r.b.data.departures[0].seatsBooked===2, r.b.data&&r.b.data.departures);
   // concurrency: two travellers each want the last seat
@@ -250,6 +256,11 @@ async function part4() {
   r=await api('GET','/saved',undefined,S.t2); ok('GET /saved shape {destinations,packages,ids}', r.s===200&&r.b.data.destinations.length===1&&Array.isArray(r.b.data.packages)&&r.b.data.ids.includes('destination:'+d._id), r.b);
   r=await api('POST','/saved/toggle',{itemType:'destination',itemId:d._id},S.t2); ok('toggle again → saved false', r.s===200&&r.b.saved===false, r.b);
   r=await api('POST','/saved/toggle',{itemType:'planet',itemId:d._id},S.t2); ok('bad itemType → 400', r.s===400, r);
+  r=await api('POST','/saved/toggle',{itemType:'destination',itemId:{$ne:null}},S.t2); ok('object as itemId → 404 (no query injection)', r.s===404, r);
+  r=await api('POST','/reviews',{bookingId:{$ne:null},rating:5,comment:'An object instead of an id must be rejected.'},S.tt); ok('object as review bookingId → 404 (no query injection)', r.s===404, r);
+  r=await api('GET','/packages?maxPrice=abc'); ok('non-numeric maxPrice → 400', r.s===400&&r.b.errors?.maxPrice, r);
+  r=await api('GET','/destinations?month=13'); ok('month outside 1–12 → 400', r.s===400&&r.b.errors?.month, r);
+  r=await api('POST','/auth/login',{email:'traveller@voyara.demo',password:{$gt:''}}); ok('object as login password → 400', r.s===400, r);
   r=await api('GET','/saved',undefined,S.tt); ok('seeded saved items for Aarav (2 destinations, 1 package)', r.s===200&&r.b.data.destinations.length===2&&r.b.data.packages.length===1, r.b&&r.b.data&&r.b.data.ids);
   // --- recommendations
   r=await api('GET','/destinations/recommended',undefined,S.tt); ok('recommendations: ≤3, match interests, exclude saved', r.s===200&&r.b.data.length<=3&&r.b.data.every(x=>x.matched.length>0), r.b);
@@ -271,7 +282,10 @@ async function part4() {
   r=await api('PATCH','/users/me/travellers/'+stid,{fullName:'QA Companion',age:32},S.t2); ok('edit saved traveller', r.s===200&&r.b.data.age===32, r.b);
   r=await api('DELETE','/users/me/travellers/'+stid,undefined,S.t2); r=await api('GET','/users/me/travellers',undefined,S.t2); ok('delete saved traveller', r.s===200&&r.b.data.length===0, r.b);
   r=await api('PATCH','/auth/change-password',{currentPassword:'wrong',newPassword:'New-pass123'},S.t2); ok('change password wrong current → 401 errors.currentPassword', r.s===401&&r.b.errors?.currentPassword, r.b);
-  r=await api('PATCH','/auth/change-password',{currentPassword:'Qa-pass123',newPassword:'New-pass123'},S.t2); ok('change password', r.s===200, r);
+  r=await api('PATCH','/auth/change-password',{currentPassword:'Qa-pass123',newPassword:'New-pass123'},S.t2); ok('change password → 200 with a fresh token', r.s===200&&typeof r.b.token==='string', r);
+  const oldT2=S.t2; S.t2=r.b.token;
+  r=await api('GET','/auth/me',undefined,oldT2); ok('token issued before the password change → 401', r.s===401, r);
+  r=await api('GET','/auth/me',undefined,S.t2); ok('fresh token from change-password works', r.s===200, r);
   ok('login with new password works', !!(await __login(`qa.t.${S.stamp}@example.com`,'New-pass123')));
   r=await api('POST','/auth/forgot-password',{email:'nobody@example.com'}); const r2=await api('POST','/auth/forgot-password',{email:`qa.t.${S.stamp}@example.com`});
   ok('forgot-password: same message for unknown/known email, no link in response', r.s===200&&r2.s===200&&r.b.message===r2.b.message&&!r2.b.previewLink, [r.b,r2.b]);

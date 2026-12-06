@@ -45,6 +45,8 @@ const userSchema = new mongoose.Schema(
     passwordResetToken: { type: String, select: false },
     passwordResetExpires: { type: Date, select: false },
     lastLoginAt: { type: Date },
+    // Set whenever the password changes. Tokens issued before this moment are rejected (see protect).
+    passwordChangedAt: { type: Date, select: false },
   },
   {
     timestamps: true,
@@ -54,6 +56,7 @@ const userSchema = new mongoose.Schema(
         delete ret.password
         delete ret.passwordResetToken
         delete ret.passwordResetExpires
+        delete ret.passwordChangedAt
         return ret
       },
     },
@@ -66,7 +69,16 @@ userSchema.index({ role: 1, status: 1 })
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return
   this.password = await bcrypt.hash(this.password, 12)
+  // On a change (not on registration) remember when it happened, so older login tokens stop working.
+  // One second earlier, because a JWT's "issued at" time is rounded down to whole seconds.
+  if (!this.isNew) this.passwordChangedAt = new Date(Date.now() - 1000)
 })
+
+/** True when the password was changed after the given JWT "issued at" time (seconds). */
+userSchema.methods.changedPasswordAfter = function (issuedAtSeconds) {
+  if (!this.passwordChangedAt) return false
+  return issuedAtSeconds * 1000 < this.passwordChangedAt.getTime()
+}
 
 // Compare a plain password with the stored hash. Needs the password field selected.
 userSchema.methods.matchPassword = function (plainPassword) {

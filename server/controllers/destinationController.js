@@ -33,7 +33,11 @@ export async function listDestinations(req, res) {
   if (term) filter.$or = [{ name: term }, { country: term }, { continent: term }, { tagline: term }]
   if (category) filter.categories = category
   if (continent) filter.continent = continent
-  if (month) filter.bestMonths = Number(month)
+  if (month) {
+    const m = Number(month)
+    if (!Number.isInteger(m) || m < 1 || m > 12) throw httpError(400, 'Month must be a number from 1 to 12.', { month: 'Choose a month.' })
+    filter.bestMonths = m
+  }
   if (featured === 'true') filter.featured = true
 
   const destinations = await withStats(await Destination.find(filter))

@@ -16,8 +16,10 @@ export async function protect(req, res, next) {
     throw httpError(401, 'Your session has ended. Sign in again.')
   }
 
-  const user = await User.findById(payload.id)
+  const user = await User.findById(payload.id).select('+passwordChangedAt')
   if (!user) throw httpError(401, 'Your session has ended. Sign in again.')
+  // A token issued before the last password change (or reset) is no longer valid.
+  if (user.changedPasswordAfter(payload.iat)) throw httpError(401, 'Your password was changed. Sign in again.')
   if (user.status === 'suspended') throw httpError(403, 'This account is suspended. Contact support.')
 
   req.user = user

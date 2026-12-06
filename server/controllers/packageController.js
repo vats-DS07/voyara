@@ -31,7 +31,11 @@ export async function listPackages(req, res) {
   }
   if (category) filter.category = category
   if (DURATIONS[duration]) filter.durationDays = DURATIONS[duration]
-  if (maxPrice) filter.pricePerPerson = { $lt: Number(maxPrice) }
+  if (maxPrice) {
+    const max = Number(maxPrice)
+    if (!Number.isFinite(max) || max <= 0) throw httpError(400, 'Maximum price must be a positive number.', { maxPrice: 'Enter a positive number.' })
+    filter.pricePerPerson = { $lt: max }
+  }
   if (featured === 'true') filter.featured = true
 
   const term = searchRegex(q)

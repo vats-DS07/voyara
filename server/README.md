@@ -72,6 +72,16 @@ response. Any thrown error goes to `middleware/errorMiddleware.js`, which answer
 - Booking price and total are copied from the package on the server. Seats are reserved during the demo payment with
   **one atomic conditional update**, so two travellers cannot take the last seat.
 - Booking status changes follow the status machine (`utils/constants.js` → `ADMIN_TRANSITIONS` and the controllers).
-- Payments are **MOCK/DEMO only**: no card or bank data is accepted or stored.
+- Payments are **MOCK/DEMO only**: no card or bank data is accepted or stored. A booking is claimed (`paymentLockedAt`)
+  before seats are reserved, so the same booking paid twice at once reserves seats only once; failures roll the seats back.
+- Changing or resetting a password invalidates every older JWT (`passwordChangedAt`, checked in `protect`).
+- Security headers via `helmet`; rate limits on login, forgot-password and registration; ids from request bodies are checked
+  with `mongoose.isValidObjectId` before queries.
+
+## Live deployment
+
+API on Render: https://voyara-api-28ni.onrender.com/api (health: `/api/health`), defined in `../render.yaml`.
+Environment variables are set in the Render dashboard (never in the repository). The free plan sleeps when idle; the first
+request after a pause can take up to a minute.
 
 Full endpoint list: `docs/API_SPECIFICATION.md`. Response shapes: `docs/FRONTEND_INTEGRATION.md`. Collections: `docs/DATABASE_DESIGN.md`.
