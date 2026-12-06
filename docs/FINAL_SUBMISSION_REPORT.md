@@ -12,12 +12,12 @@ student (see "Steps before submitting").
 
 ## 1. Completion
 
-**94 %** = (35 complete + 3 partial × 0.5) ÷ 39 mandatory handbook items. "Not verified" items count as 0.
+**95 %** = (36 complete + 2 partial × 0.5) ÷ 39 mandatory handbook items. "Not verified" items count as 0.
 
 | Status | Items |
 |---|---|
-| COMPLETE (35) | Everything in section 2 not listed below |
-| PARTIALLY COMPLETE (3) | Postman (collection ready and replayed, not yet run in the Postman app) · package images (photo library or URL, no file upload) · AI-assistance disclosure (statement added; the student must edit it) |
+| COMPLETE (36) | Everything in section 2 not listed below |
+| PARTIALLY COMPLETE (2) | Postman (collection ready and replayed, not yet run in the Postman app) · package images (photo library or URL, no file upload) |
 | NOT VERIFIED (1) | The student's own ability to explain the code — only the student can do this |
 
 ## 2. Handbook checklist
@@ -60,7 +60,7 @@ student (see "Steps before submitting").
 | 34 | Schema/model overview and API list (p.2) | COMPLETE | `DATABASE_DESIGN.md`, `API_SPECIFICATION.md` |
 | 35 | Demo credentials for each role (p.2) | COMPLETE | README table and one-click buttons for Traveller, Partner and Admin |
 | 36 | Student can explain the code and three API routes (p.2, p.9) | NOT VERIFIED | Student's preparation |
-| 37 | Cite libraries, templates, assets; integrity (p.9) | PARTIAL | README credits; edit the AI-assistance paragraph |
+| 37 | Cite libraries, templates, assets; integrity (p.9) | COMPLETE | README "Credits and acknowledgements": libraries, photos, map tiles and the AI assistance used |
 | 38 | No `.env` or credentials in GitHub (p.9) | COMPLETE | `server/.env` returns 404 on GitHub |
 | 39 | Realistic, non-personal sample data (p.9) | COMPLETE | Fictional `.demo` accounts, mock payments |
 
@@ -98,7 +98,7 @@ can open the admin area directly.
 | Priority | Issue | Who |
 |---|---|---|
 | High | Anyone who opens the live site can sign in as admin with one click and change data (users, packages, bookings, reviews). Kept on purpose so examiners can check the admin features | After grading: remove the Admin button, or change the admin password under My account |
-| High | AI-assistance paragraph in the README must state your real contribution | You |
+| Medium | Read the AI-assistance paragraph in the README and correct it if anything in it is not accurate | You |
 | Medium | A new review cannot be shown live without preparation (step 4) | You |
 | Medium | Postman not yet run in the Postman app | You |
 | Medium | Render free plan sleeps; first request can take ~1 minute | Warm it up before the demo |
@@ -138,7 +138,7 @@ can open the admin area directly.
 
 ## 9. Steps before submitting
 
-1. **Edit the AI-assistance paragraph** in `README.md` → "Credits and acknowledgements" so it describes your own work truthfully.
+1. **Read the AI-assistance paragraph** in `README.md` → "Credits and acknowledgements" and correct anything that is not accurate.
 2. **Do not change the admin password before grading**, or the Admin demo button stops working. After grading, remove the
    button or change the password under My account.
 3. **Check the three demo buttons** on the live sign-in page once before submitting.

@@ -120,7 +120,7 @@ reviews, profile/settings).
 | Item | Status |
 |---|---|
 | You can explain all submitted code | **NOT VERIFIED** — study `docs/VIVA_GUIDE.md` and the commented code |
-| Cite libraries, templates and assets; disclose assistance as your university requires | **PARTIALLY COMPLETE** — README "Credits and acknowledgements" lists the libraries, Unsplash photos, OpenStreetMap tiles and states that Claude (AI assistant) helped; **you must edit that paragraph** to describe your own contribution accurately |
+| Cite libraries, templates and assets; disclose assistance as your university requires | **COMPLETE** — README "Credits and acknowledgements" lists the libraries, Unsplash photos, OpenStreetMap tiles and states how Claude (AI assistant) was used and what the student did |
 | No `.env`, keys or passwords committed | **COMPLETE** — staged file list checked before the first commit; `server/.env` absent from GitHub |
 | Realistic sample data, no real personal or payment data | **COMPLETE** — fictional `.demo` accounts, mock payments only |
 | README, schema, API list, demo credentials | **COMPLETE** — README now also has problem statement, objectives, architecture, model overview, limitations and future scope. Credentials for all three roles are in the README, and the sign-in page has a one-click button for each |
