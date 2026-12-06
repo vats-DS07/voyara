@@ -1,11 +1,18 @@
 # VOYARA — Project Status
 
-_Updated 6 December 2026 (handover verification)._
+_Updated 6 December 2026 (after the audit fixes and deployment)._
 
-**Current state:** full-stack MERN application running locally. The React frontend uses the Express API by default, and all
-data is stored in MongoDB Atlas (free cluster `Cluster0`, AWS Mumbai, database `voyara`). The API connects with a
-**least-privilege database user** (`voyara_app`, `readWrite` on `voyara` only). Phases 1–6 are done. The project is ready to
-put on GitHub, but it has **not** been pushed or deployed.
+**Current state:** full-stack MERN application, **deployed**. The React website runs on Vercel and calls the Express API on
+Render, which stores everything in MongoDB Atlas (database `voyara`, least-privilege user `voyara_app`).
+
+| | Address |
+|---|---|
+| Website | https://voyara-dun.vercel.app |
+| API | https://voyara-api-28ni.onrender.com/api (health: `/api/health`) |
+| Repository | Private GitHub `vats-DS07/voyara`, branch `main` |
+
+The live site runs the last pushed commit. The audit fixes listed in `docs/TEST_REPORT.md` are saved in the project folder
+and go live automatically after they are committed and pushed.
 
 ## Environment
 
@@ -13,57 +20,45 @@ put on GitHub, but it has **not** been pushed or deployed.
 |---|---|
 | Project folder | `D:\Semester things-3\Backend\VOYARA` |
 | PC | Windows 11, ARM64 — Node.js 24.14.0, npm 11.9.0, Git 2.52.0, VS Code |
-| Database | MongoDB Atlas M0 (free), AWS Mumbai. App user `voyara_app` = `readWrite@voyara`. The old full-administrator app user has been deleted |
-| Start | Double-click `start-voyara.bat`, or `npm run dev` in `server/` and `client/` |
-| Secrets | `server/.env` only (git-ignored). Never paste them into chat, documents or commits |
+| Database | MongoDB Atlas M0 (free), AWS Mumbai. App user `voyara_app` = `readWrite@voyara`. Network Access: home IP + `0.0.0.0/0` (Render) |
+| Local start | Double-click `start-voyara.bat`, or `npm run dev` in `server/` and `client/` |
+| Secrets | `server/.env` locally; Render and Vercel dashboards in production. Never in Git, chat or documents |
 
 ## What works (tested — see `docs/TEST_REPORT.md`)
 
-- **Handover run as `voyara_app`:** 176 PASS, 0 FAIL, 14 BLOCKED out of 190 API checks — accepted as sufficient. The 14
-  BLOCKED are one test-data limitation (no completed booking without a review is left), not defects. The database will not be
-  reset, to keep the existing reviews and data. No application defects found.
-- Database read/write as `voyara_app`; sign-in for all three roles; role and ownership checks (403/404); bookings, seat limits
-  and the simultaneous last-seat payment race; cancellations and refunds; admin moderation.
-- The API reconnects after a restart and the data is still there.
-- Postman collection: 104 requests with tests (`docs/postman/`). Same requests replayed against the live API: 97 PASS, 0 FAIL,
-  7 BLOCKED (same review cause).
-- No credentials in any project file; `.env` files are git-ignored.
-- Earlier: 184/184 API checks on fresh data, all 57 pages load real data with 0 console errors, browser click-throughs.
+- Audit fixes: payment double-submit protection, token invalidation after password change, id and type validation,
+  `maxPrice`/`month` validation, helmet headers, registration rate limit. Offline checks **19 / 19**, database checks on the
+  fixed code **21 / 21**, full booking → payment → cancellation workflow with simultaneous-payment races **46 / 46**.
+- Live deployment (current commit): **27 / 27** API checks with QA accounts; website pages load live data;
+  **36 / 36** page-width checks at 390 px and 768 px.
+- Earlier on 6 December (restricted DB user): 176 PASS, 0 FAIL, 14 BLOCKED API checks; 57 pages with 0 console errors.
 
 ## Not verified / not done
 
 | Item | Status |
 |---|---|
-| 14 review checks on fresh data | BLOCKED — test-data limitation. Not unblocked on purpose: the only way is a full reset, which would delete the existing reviews |
-| Which review the QA reply text landed on (TEST_REPORT Part 0, check #133) | To check when the API is running |
-| `npm run test:api` in a terminal | Same code ran in the browser; a Node run in a terminal is not verified |
-| Postman app / Newman run | Not verified (collection validated and its requests replayed) |
-| Git repository and GitHub | Not created — steps in `docs/DEPLOYMENT.md` |
-| Deployment (Render + Vercel) | Not done — `render.yaml` and steps ready in `docs/DEPLOYMENT.md` |
+| New review + moderation on QA data | BLOCKED: needs a completed booking, and departures cannot be in the past |
+| Live site with the fixes | After you push (Render and Vercel redeploy automatically) |
+| 14 review checks on fresh data | BLOCKED by design: the database is kept, not reset |
+| Postman app / Newman run | Not run in the Postman app (collection validated and replayed) |
 | Email (password reset) | No email service; in development the reset link is printed in the API terminal |
 | Image upload | Not built — images come from the photo library / URLs |
-| Rate-limit lockout | Configured (10 failed attempts / 15 min), not triggered in tests |
-| Screenshots in README | Not added |
-| Dark/light theme (bonus) | Not built |
 
 ## Known limitations
 
-1. The JWT is stored in `localStorage` (simple and common for student projects; httpOnly cookies would be stronger against XSS).
-2. Seats are reserved at payment time, not when the unpaid booking is created, so an unpaid booking can fail at payment if the
-   departure fills up meanwhile (the traveller sees a clear 409 message).
-3. `complete-past` is run by an admin button, not on a schedule.
+1. The JWT is stored in `localStorage` (httpOnly cookies would be stronger against XSS).
+2. Seats are reserved at payment time, not when the unpaid booking is created.
+3. `complete-past` is an admin button, not a schedule.
 4. The optional browser-only preview (`VITE_USE_MOCK=true`) still ships in the client bundle; it is off by default.
-5. Running `npm run test:api` or the Postman collection adds QA records (archived packages, test users, contact messages).
-   Neither changes existing reviews or bookings.
+5. Render free plan sleeps when idle (first request up to a minute); API in Oregon, database in Mumbai (≈1 s per call).
 
 ## Useful commands
 
 ```bash
 cd server
 npm run dev          # API on http://localhost:5000/api
-npm run db:check     # shows the database user and roles (never the password), tests read/write
-npm run db:user      # change the database user/password in server/.env (or double-click change-database-user.bat)
-npm run test:api     # end-to-end API checks (API must be running); never changes existing reviews or bookings
+npm run db:check     # database user and roles (never the password), read/write test
+npm run test:api     # end-to-end API checks (API must be running; uses demo accounts, adds QA records)
 npm run seed         # demo data only if the database is empty
 npm run seed:reset   # DELETES ALL VOYARA DATA incl. reviews and bookings — do not run (owner decision)
 
@@ -74,6 +69,6 @@ npm run build        # production build
 
 ## Documents
 
-`README.md` (setup, demo accounts) · `server/README.md` (backend structure) · `docs/API_SPECIFICATION.md` ·
-`docs/DATABASE_DESIGN.md` · `docs/FRONTEND_INTEGRATION.md` · `docs/BACKEND_ROADMAP.md` · `docs/TEST_REPORT.md` ·
-`docs/HANDBOOK_COMPLIANCE.md` · `docs/VIVA_GUIDE.md` · `docs/USER_JOURNEYS.md` · `docs/DEPLOYMENT.md` · `docs/postman/`
+`README.md` · `server/README.md` · `docs/API_SPECIFICATION.md` · `docs/DATABASE_DESIGN.md` · `docs/FRONTEND_INTEGRATION.md` ·
+`docs/BACKEND_ROADMAP.md` · `docs/TEST_REPORT.md` · `docs/HANDBOOK_COMPLIANCE.md` · `docs/VIVA_GUIDE.md` ·
+`docs/USER_JOURNEYS.md` · `docs/DEPLOYMENT.md` · `docs/postman/` · `docs/screenshots/`

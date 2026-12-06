@@ -30,7 +30,7 @@ Express API (server/, port 5000)
 2. `server.js` stops with a clear message if `MONGODB_URI` or `JWT_SECRET` is missing.
 3. `connectDB()` connects Mongoose to Atlas. Only after it succeeds does `app.listen(PORT)` open the port — so the API never
    accepts requests it cannot answer.
-4. `app.js` builds the Express app in this order: `cors` → `express.json()` → health route → feature routers → `notFound` →
+4. `app.js` builds the Express app in this order: `helmet` → `cors` → `express.json()` → health route → feature routers → `notFound` →
    `errorHandler`. **Order matters**: the body parser must run before controllers read `req.body`, and the error handler must be last.
 
 **Why split `app.js` and `server.js`?** `app.js` describes *what the API does*; `server.js` decides *how it starts*
@@ -43,11 +43,13 @@ A middleware is a function `(req, res, next)` that runs between the request arri
 
 | File | Middleware | What it does |
 |---|---|---|
+| `app.js` | `helmet()` | Adds security headers to every response (no MIME sniffing, no framing, strict referrer policy, HSTS in production) and removes `X-Powered-By` |
 | `app.js` | `cors(...)` | Lets only `CLIENT_URL` (the React app) call the API from a browser |
 | `app.js` | `express.json()` | Turns the JSON body into `req.body` (100 kB limit) |
 | `middleware/authMiddleware.js` | `protect` | Reads `Authorization: Bearer <token>`, verifies it with `JWT_SECRET`, loads the user from MongoDB, blocks suspended users, sets `req.user` |
 | `middleware/authMiddleware.js` | `authorize('admin')` | Returns **403** unless `req.user.role` is in the list |
 | `middleware/rateLimiter.js` | `authLimiter` | Max 10 failed sign-in / reset attempts per IP per 15 minutes |
+| `middleware/rateLimiter.js` | `registerLimiter` | Max 10 new accounts per IP per hour (stops mass sign-ups) |
 | `middleware/errorMiddleware.js` | `notFound`, `errorHandler` | Unknown URL → 404; every thrown error → `{ message, errors }` with the right status |
 
 **Express 5 detail:** if an `async` controller throws (or a promise rejects), Express 5 passes the error to `errorHandler`
@@ -68,6 +70,13 @@ automatically, so no `try/catch` or "asyncHandler" wrapper is needed in each con
   The React app stores it in `localStorage` and Axios sends it on every request.
 - **Why load the user again in `protect`?** The token could be older than a role change or a suspension. Reading the user from
   MongoDB on every request makes suspension take effect immediately.
+- **Old tokens after a password change:** when the password changes (change or reset), the `pre('save')` hook stores
+  `passwordChangedAt`. `protect` compares it with the token's `iat` ("issued at") and rejects older tokens with 401
+  (`user.changedPasswordAfter(payload.iat)`). So a stolen token stops working as soon as the owner changes the password.
+  `change-password` returns a fresh token so the browser that made the change stays signed in.
+- **Type checks before the database:** `login` rejects a password that is not a string (an object such as `{"$gt": ""}`
+  could otherwise reach `bcrypt` and crash with 500). Ids from the request body are checked with `mongoose.isValidObjectId`
+  before any `findOne`, because a JSON object in place of an id would act as a MongoDB filter (NoSQL injection).
 - **Password reset:** a random 32-byte token is created; only its **SHA-256 hash** is stored, with a 30-minute expiry. The
   reset link holds the plain token. Using it once clears both fields. (No email service is configured; in development the link
   is printed in the API terminal.)
@@ -121,8 +130,15 @@ pending_payment ──demo payment──▶ requested ──partner confirms─�
    unused (stops double-click duplicates); no other active booking for that departure (409 with `existingId`). Price and total
    come from the database. A readable reference like `VYR-27K4-9QXT` is generated with `crypto.randomInt` and checked for uniqueness.
    **No seats are taken yet** — an unpaid booking holds nothing.
-2. **Demo payment** (`POST /payments/mock`): `failure` → 402 and nothing changes. `success` → seats are reserved with **one
-   atomic conditional update**:
+2. **Demo payment** (`POST /payments/mock`): `failure` → 402 and nothing changes. `success` runs three steps, each one atomic:
+   - **Claim** the booking: one `findOneAndUpdate` sets `paymentLockedAt`, but only if the booking is still `pending_payment`
+     and not already locked. If the same booking is paid twice at the same moment (two tabs, a double request), only one
+     request gets the claim; the other gets 409. Without this, both could reserve seats.
+   - **Reserve** the seats with one atomic conditional update (below).
+   - **Complete**: one update moves the booking to `requested` only if it still holds the lock. If anything fails after the
+     seats were reserved, the seats are given back (`$inc` with a negative number) and the lock removed (**rollback**).
+
+   The seat update:
    ```js
    Package.updateOne(
      { _id, departures: { $elemMatch: { _id: depId, isOpen: true, seatsTotal: N, seatsBooked: { $lte: N - count } } } },
@@ -200,6 +216,19 @@ Unpaid bookings hold no seats. Seats are taken during payment with one condition
 are free; MongoDB applies it atomically to the package document, so only one of two simultaneous payments can succeed. Tested
 in `docs/TEST_REPORT.md` with two payments sent at the same moment.
 
+**Q: What if the same traveller pays for the same booking twice at once?**
+The first request "claims" the booking with an atomic update that only matches while it is unpaid and unlocked
+(`paymentLockedAt`). The second request no longer matches and gets 409, so seats are reserved once. If something fails after
+the seats were taken, they are given back. Tested with two simultaneous payment requests (`tests/api.test.js`).
+
+**Q: If someone steals a token, can you stop it?**
+Yes: change the password. Every token issued before `passwordChangedAt` is rejected by `protect`. Tokens also expire after 7 days.
+
+**Q: What is NoSQL injection and how do you prevent it?**
+Sending a JSON object like `{"$ne": null}` where the server expects a value, so it becomes a query operator. VOYARA turns text
+fields into strings (`text()`), checks ids with `isValidObjectId`, and Express 5's query parser cannot build `$` operators
+from the URL.
+
 **Q: Why are departures embedded but itinerary items in their own collection?**
 Departures belong to exactly one package, are few, and are always shown with it. Itinerary items are many, edited and
 reordered individually, and listing them per day is a simple indexed query `{ trip, day, order }`.
@@ -234,9 +263,12 @@ Controllers `throw httpError(status, message, errors)`. Express 5 forwards throw
 No. `POST /api/payments/mock` only accepts `success` or `failure`. It never receives card data; the UI and receipts label it
 "demo payment". This is deliberate for an academic project.
 
-**Q: How would you deploy it?**
-API on Render (root `server`, `npm start`, environment variables set in the dashboard), React on Vercel (root `client`,
-`VITE_API_URL` pointing at Render), database on Atlas with Render allowed in Network Access, `CLIENT_URL` set to the Vercel URL.
+**Q: How is it deployed?**
+API on Render (`render.yaml`: root `server`, `npm install`, `npm start`, health check `/api/health`; `MONGODB_URI` and
+`CLIENT_URL` set in the dashboard, `JWT_SECRET` generated by Render), React on Vercel (root `client`, `VITE_API_URL` pointing at
+Render, `vercel.json` rewrites every path to `index.html` so deep links work), database on Atlas with Render allowed in Network
+Access. Live: https://voyara-dun.vercel.app (website) and https://voyara-api-28ni.onrender.com/api (API). Every push to `main`
+redeploys both. The free Render plan sleeps after inactivity, so the first request can take up to a minute.
 
 **Q: What would you improve next?**
 Real email (Nodemailer/SendGrid) for password reset and notifications, image upload to cloud storage, automated tests with

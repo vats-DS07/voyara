@@ -2,7 +2,7 @@
 
 _Source: Capstone Project Handbook (Full-Stack Web Development), Project 7 — Travel Planning & Booking Platform, §1 common
 requirements and §9 evaluation checklist. Re-assessed 6 December 2026 after the handover verification with the
-least-privilege database user (TEST_REPORT Part 0)._
+least-privilege database user, and again after the audit fixes and live deployment (TEST_REPORT, top section)._
 
 | Mark | Meaning |
 |---|---|
@@ -28,9 +28,9 @@ API + MongoDB Atlas unless it says otherwise.
 | Seed / demo data | **COMPLETE** | `npm run seed` / `npm run seed:reset` — 104 documents, bcrypt-hashed demo passwords |
 | JWT access token | **COMPLETE** | `utils/token.js`, verified in `middleware/authMiddleware.js`; invalid/missing token → 401 (tested) |
 | bcrypt password hashing | **COMPLETE** | `models/User.js` pre-save hook (cost 12); hash never returned (tested: no `password` in any response) |
-| Git + GitHub with meaningful commits | **NOT COMPLETE** | No repository yet. Ready: `.gitignore` excludes `.env*` and `node_modules`, no secrets in files (checked), steps in `docs/DEPLOYMENT.md` |
+| Git + GitHub with meaningful commits | **PARTIALLY COMPLETE** | Private repository `vats-DS07/voyara` exists, no secrets in it; one commit so far. The fixes still need to be committed in meaningful steps and pushed |
 | Postman API testing | **PARTIALLY COMPLETE** | Collection with 104 requests and tests in `docs/postman/`; validated and its requests replayed against the live API (97 PASS, 0 FAIL, 7 BLOCKED). Not yet run inside the Postman app — do this and take a screenshot of the Runner |
-| Deployment (Vercel + Render + Atlas) or local run guide | **PARTIALLY COMPLETE** | Local run guide + one-click `start-voyara.bat` work; Atlas in use; `render.yaml` and `docs/DEPLOYMENT.md` ready. **Not deployed** |
+| Deployment (Vercel + Render + Atlas) or local run guide | **COMPLETE** | Live: https://voyara-dun.vercel.app (Vercel) + https://voyara-api-28ni.onrender.com/api (Render) + Atlas; 27/27 live API checks and 36/36 responsive checks passed. Local one-click start also works |
 
 ## B. Mandatory implementation checklist (§1)
 
@@ -47,7 +47,7 @@ API + MongoDB Atlas unless it says otherwise.
 | Persist users and data in a database, not localStorage | **COMPLETE** | All data in MongoDB Atlas; survives page reloads and API restarts (tested again with `voyara_app`). Only the JWT is kept in the browser |
 | Validate on frontend **and** backend; empty, invalid, duplicate | **COMPLETE** | Server rejects invalid input with field keys; duplicates: email, destination name, departure date, booking per departure, idempotency key, review per booking, saved-traveller name |
 | Responsive layout, loading and empty states, notifications, pagination and filtering | **COMPLETE** | Server-side pagination and filters on all large lists |
-| No plain-text passwords; secrets in env vars; private records restricted | **COMPLETE** | Secrets only in `server/.env` (git-ignored, project files scanned: none found); app database user limited to `readWrite` on `voyara`; private records owner-scoped |
+| No plain-text passwords; secrets in env vars; private records restricted | **COMPLETE** | Secrets only in `server/.env` and the Render/Vercel dashboards; least-privilege DB user; owner-scoped queries; old tokens rejected after a password change; helmet headers; ids validated before queries (21/21 database checks) |
 | Consistent navigation, reusable components, clean structure, no critical console errors | **COMPLETE** | 0 console errors on all 57 traveller, partner, admin and public pages in API mode; backend lint clean |
 
 ## C. Minimum pages (§1)
@@ -110,10 +110,10 @@ reviews, profile/settings).
 | Application walkthrough | **COMPLETE** — works end to end on the local PC with Atlas |
 | Role-based access (dashboards **and backend routes/records**) | **COMPLETE** |
 | Database persistence (refresh and data remains) | **COMPLETE** |
-| API testing (Postman) | **PARTIALLY COMPLETE** — collection ready in `docs/postman/`; run it once in Postman yourself |
+| API testing (Postman) | **PARTIALLY COMPLETE** — collection ready in `docs/postman/` and replayed; run it once in the Postman app for a screenshot |
 | Validation and error handling (invalid, duplicate, missing, unauthorised) | **COMPLETE** |
 | Code understanding (components, models, controllers, middleware, routes) | See `docs/VIVA_GUIDE.md` — **you** must be able to explain it |
-| Git and deployment | **NOT COMPLETE** — prepared (`docs/DEPLOYMENT.md`, `render.yaml`), not pushed or deployed |
+| Git and deployment | **PARTIALLY COMPLETE** — deployed and documented; commit history still to be built when the fixes are pushed |
 
 ## J. Academic integrity and submission (§9)
 
@@ -121,7 +121,7 @@ reviews, profile/settings).
 |---|---|
 | You can explain all submitted code | **NOT VERIFIED** — study `docs/VIVA_GUIDE.md` and the commented code |
 | Cite libraries, templates and assets; disclose assistance as your university requires | **PARTIALLY COMPLETE** — README lists libraries and credits Unsplash; add any disclosure your university asks for |
-| No `.env`, keys or passwords committed | **NOT VERIFIED** (no repository yet) — `.env*` git-ignored and no secrets found in project files; run the checks in `docs/DEPLOYMENT.md` §1 before the first commit |
+| No `.env`, keys or passwords committed | **COMPLETE** — staged file list checked before the first commit; `server/.env` absent from GitHub |
 | Realistic sample data, no real personal or payment data | **COMPLETE** — fictional `.demo` accounts, mock payments only |
 | README, schema, API list, demo credentials | **COMPLETE** |
-| Live deployment link | **NOT COMPLETE** |
+| Live deployment link | **COMPLETE** — https://voyara-dun.vercel.app |

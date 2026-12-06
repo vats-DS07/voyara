@@ -36,7 +36,7 @@
 | 403 | Logged in but the role is not allowed (e.g. traveller calling an admin route) |
 | 404 | Not found **or not owned by you** (don't reveal other users' data) |
 | 409 | Conflict: duplicate email, duplicate booking, not enough seats, invalid status change |
-| 429 | Too many requests (rate limit on login/forgot-password) |
+| 429 | Too many requests (rate limits: 10 failed logins / forgot-password per 15 min; 10 new accounts per hour per IP) |
 | 500 | Unexpected server error (log it; never send stack traces in production) |
 
 ### Query parameters for lists
@@ -56,7 +56,7 @@
 | GET | `/auth/me` | any | — | 200 `{ data: user }` | 401 |
 | POST | `/auth/forgot-password` | public | `{ email }` | 200 `{ message }` — **same message whether or not the email exists** | 400, 429 |
 | POST | `/auth/reset-password/:token` | public | `{ password }` | 200 `{ message }` | 400 weak password / token expired |
-| PATCH | `/auth/change-password` | any | `{ currentPassword, newPassword }` | 200 `{ message }` | 400, 401 wrong current password |
+| PATCH | `/auth/change-password` | any | `{ currentPassword, newPassword }` | 200 `{ message, token }` — a fresh token for this browser; every token issued before the change is rejected from now on (401) | 400, 401 wrong current password |
 
 **Validation**
 - `name` 2–80 chars · `email` valid format, stored lowercase · `password` ≥ 8 chars with a letter and a number.
@@ -91,7 +91,7 @@ POST /api/auth/login
 
 | Method | URL | Auth | Notes |
 |---|---|---|---|
-| GET | `/destinations` | public | Filters: `q` (name/country/tagline), `category`, `continent`, `month` (1–12, matches `bestMonths`), `featured=true`. Sort: `featured`, `price-asc`, `price-desc`, `rating`, `name`. Returns active only |
+| GET | `/destinations` | public | Filters: `q` (name/country/tagline), `category`, `continent`, `month` (1–12, matches `bestMonths`; anything else → 400), `featured=true`. Sort: `featured`, `price-asc`, `price-desc`, `rating`, `name`. Returns active only |
 | GET | `/destinations/suggest?q=kyo` | public | Up to 6 `{ _id, name, slug, country }` — powers the hero search suggestions |
 | GET | `/destinations/:slug` | public | 200 `{ data }`, 404 |
 | POST | `/destinations` | admin | Body = Destination fields. 201, 400, 409 slug exists |
@@ -105,7 +105,7 @@ POST /api/auth/login
 ### Public
 | Method | URL | Notes |
 |---|---|---|
-| GET | `/packages` | `status=published` only. Filters: `q`, `destination` (slug), `category`, `duration` (`short` ≤4, `medium` 5–6, `long` ≥7), `maxPrice`, `featured`. Sort: `featured`, `price-asc`, `price-desc`, `rating`, `duration`. Populate `destination` (name, slug, country) and `partner` (name, partnerProfile.businessName) |
+| GET | `/packages` | `status=published` only. Filters: `q`, `destination` (slug), `category`, `duration` (`short` ≤4, `medium` 5–6, `long` ≥7), `maxPrice` (positive number, otherwise 400), `featured`. Sort: `featured`, `price-asc`, `price-desc`, `rating`, `duration`. Populate `destination` (name, slug, country) and `partner` (name, partnerProfile.businessName) |
 | GET | `/packages/:slug` | Published only (404 otherwise). Departures include computed `seatsLeft` |
 
 ### Partner (owner only)
@@ -182,7 +182,7 @@ POST /api/auth/login
 ### Payments — **MOCK only** (`/api/payments`)
 | Method | URL | Auth | Body | Notes |
 |---|---|---|---|---|
-| POST | `/payments/mock` | traveller | `{ bookingId, outcome: 'success' \| 'failure' }` | Booking must be own and `pending_payment`. On success: **atomically** reserve seats, set `payment = { status: 'paid', method: 'MOCK', transactionId: 'MOCK-…', paidAt }`, move to `requested`, notify partner. On failure: keep `pending_payment`, return 402 with message. 409 if seats were taken meanwhile |
+| POST | `/payments/mock` | traveller | `{ bookingId, outcome: 'success' \| 'failure' }` | `outcome` other than these → 400; invalid `bookingId` → 404. Booking must be own and `pending_payment`. On success: claim the booking (`paymentLockedAt`; a second simultaneous payment of the same booking → 409), then **atomically** reserve seats (rolled back if the booking cannot be completed), set `payment = { status: 'paid', method: 'MOCK', transactionId: 'MOCK-…', paidAt }`, move to `requested`, notify partner. On failure: keep `pending_payment`, return 402 with message. 409 if seats were taken meanwhile |
 | GET | `/payments/history` | traveller | — | Own bookings with payment info, newest first |
 
 > No card number, CVV or bank detail is ever sent, stored or logged. The UI labels this step **"Demo payment — no money is taken."**

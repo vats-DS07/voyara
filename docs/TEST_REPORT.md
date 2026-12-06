@@ -1,6 +1,126 @@
 # Voyara — Test Report
 
-## Summary (6 December 2026, latest run first)
+## Fixes and deployment — 6 December 2026, afternoon (latest)
+
+PASS = executed and correct. FAIL = executed and wrong. BLOCKED = could not run safely. NOT VERIFIED = not run.
+
+### Code fixes made after the pre-submission audit
+
+| Fix | Files |
+|---|---|
+| Same-booking double payment: booking is claimed atomically (`paymentLockedAt`) before seats are reserved; seats rolled back if the booking cannot be completed; `outcome` must be `success`/`failure` | `server/controllers/paymentController.js`, `server/models/Booking.js` |
+| Old JWTs rejected after a password change or reset (`passwordChangedAt` vs token `iat`); change-password returns a fresh token, which the client stores | `server/models/User.js`, `server/middleware/authMiddleware.js`, `server/controllers/authController.js`, `client/src/services/accountService.js`, `client/src/pages/shared/Settings.jsx` |
+| Ids from request bodies validated with `mongoose.isValidObjectId` (payments, reviews, saved items) | `paymentController.js`, `reviewController.js`, `savedController.js` |
+| Login and change-password reject non-string passwords (was 500) | `authController.js` |
+| `maxPrice` and `month` filters validated (were 404 on bad input, now 400) | `packageController.js`, `destinationController.js` |
+| Security headers (`helmet`); rate limit on registration (10 new accounts per IP per hour) | `server/app.js`, `server/middleware/rateLimiter.js`, `server/routes/authRoutes.js`, `server/package.json` |
+| Home "travel notes": removed the invented reading time, labelled as destination tips | `client/src/pages/public/Home.jsx`, `client/src/data/content.js` |
+| README: removed the claim that admins have a "demo-data reset" in API mode | `README.md` |
+
+### Checks on the fixed code (executed in the build workspace, no database)
+
+| # | Check | Result |
+|---|---|---|
+| 1 | `node --check` on every server file | PASS |
+| 2 | Server lint (oxlint) | PASS (0 warnings, 0 errors) |
+| 3 | Client lint (oxlint) | PASS (0 errors; 10 warnings, all pre-existing style warnings: `Date` in render, fast-refresh exports, one setState in effect) |
+| 4 | Client production build (`vite build`) | PASS (main chunk 507 KB, warning only) |
+| 5–19 | Health 200; helmet headers (nosniff, frame options, CSP, no `X-Powered-By`); CORS still allows the React origin; login with object/number password → 400; `maxPrice=abc` / `-5` → 400; `month=13` / `x` → 400; register validation 400 with rate-limit headers; payment without token → 401 | **15 / 15 PASS** |
+| 20–23 | Token rule (no change → accepted; issued before change → rejected; issued after → accepted); `passwordChangedAt` never in JSON | **4 / 4 PASS** |
+
+### Fixed code against MongoDB Atlas (local API on the project PC, `voyara_app`, QA account only)
+
+Run in Chrome against http://localhost:5000 after `start-voyara.bat` installed `helmet` and nodemon loaded the fixed files.
+Helmet headers confirmed on the running API (19 headers, no `X-Powered-By`).
+
+| # | Check | Result |
+|---|---|---|
+| D1 | Register QA traveller; token works | PASS |
+| D2 | Object as `currentPassword` → 401 (no crash) | PASS |
+| D3 | Change password → 200 with a fresh token | PASS |
+| D4 | **Old token rejected after the password change (401)** | PASS |
+| D5 | Fresh token works; old password fails; new password logs in; new token works | PASS (4 checks) |
+| D6 | Object as login password → 400 | PASS |
+| D7 | Object as saved `itemId` → 404; normal save, persistence and unsave still work | PASS (4 checks) |
+| D8 | Object as review `bookingId` → 404; object as payment `bookingId` → 404 | PASS (2 checks) |
+| D9 | Unknown payment outcome → 400; missing booking → 404 | PASS (2 checks) |
+| D10 | `month=13` → 400; `month=11` still filters; valid `maxPrice` still filters | PASS (3 checks) |
+| | **Total** | **21 / 21 PASS** |
+
+The same-booking payment race needs a published QA package, which needs the demo admin account — see "Pending".
+
+### Live deployment (current commit `c1be322e`, before the fixes are pushed)
+
+Website https://voyara-dun.vercel.app · API https://voyara-api-28ni.onrender.com/api. Tests ran in Chrome from the Vercel
+origin (so CORS was exercised) using **new QA accounts only**; no existing user, booking or review was touched.
+
+| # | Check | Result |
+|---|---|---|
+| L1 | API health | PASS |
+| L2 | 14 destinations and 10 published packages read from Atlas | PASS |
+| L3 | Pending package hidden (404); public settings | PASS |
+| L4 | Register QA traveller and QA partner (201); register as admin rejected (400) | PASS |
+| L5 | Wrong password 401; login 200; no token 401 | PASS |
+| L6 | Traveller → admin 403; traveller → partner 403; partner → trips 403; partner → admin 403 | PASS |
+| L7 | Create trip, add itinerary item with coordinates, add expense, read back (persisted) | PASS |
+| L8 | Trip validation 400 | PASS |
+| L9 | Partner creates draft package (201); draft hidden publicly (404) | PASS (first attempt sent an invalid one-tier refund policy and was correctly rejected 400) |
+| L10 | Save / unsave destination; update profile; delete trip; unknown route 404 JSON | PASS |
+| L11 | Website pages load live API data (Kyoto page, packages, dashboards); deep link opened directly | PASS |
+| L12 | 18 pages × 2 widths (390 px phone, 768 px tablet), including 9 traveller dashboard pages and the 404 page: no horizontal overflow, no error panel | **36 / 36 PASS** |
+| L13 | Response time from India: 0.75–1.15 s per API call (API in Oregon, DB in Mumbai) | Measured |
+
+### Booking, payment and cancellation workflow on the fixed code (6 December 2026, 14:10)
+
+Local API with the fixed code, MongoDB Atlas as `voyara_app`. Approved by the owner: demo admin sign-in (updates only its
+`lastLoginAt`); everything else used new QA accounts, a separate QA package and QA bookings. Helmet confirmed on the running
+API: all 11 expected headers present, no `X-Powered-By`.
+
+| # | Check | Result |
+|---|---|---|
+| W1 | Demo admin signs in; 1 QA partner + 3 QA travellers registered | PASS (5) |
+| W2 | QA partner creates package (draft), adds departure (3 seats), submits; admin publishes; package public | PASS (5) |
+| W3 | Booking validation 400; more travellers than seats 409; partner cannot book 403 | PASS (3) |
+| W4 | Booking created: `pending_payment`, server price ₹40,000 (body price ignored), `VYR-` reference; second active booking 409 | PASS (2) |
+| W5 | Demo payment failure 402; another traveller cannot pay it 404 | PASS (2) |
+| W6 | **Same booking paid three times at once → exactly one 200, two 409**; booking `requested`, MOCK payment, lock cleared | PASS (2) |
+| W7 | **Seats reserved once** (2 booked, 1 left); paying again later 409 | PASS (2) |
+| W8 | **Last seat, two travellers paying at once → one 200, one 409**; 3 of 3 booked, no overbooking | PASS (2) |
+| W9 | Losing booking still unpaid with lock released; traveller cancels it | PASS (2) |
+| W10 | Paid booking cannot be cancelled directly 409; partner sees both requests and was notified | PASS (3) |
+| W11 | Partner confirms one booking; rejects the other → refunded 100%, seat released | PASS (3) |
+| W12 | Traveller views booking (reference, partner, refund % 100); turns it into a trip with the day plan | PASS (2) |
+| W13 | Review refused before the trip is completed (409) | PASS |
+| W14 | Cancellation request (refund 100%) → partner declines → confirmed → new request → partner approves → cancelled, ₹40,000 refunded; all seats released | PASS (4) |
+| W15 | Admin cannot move cancelled → confirmed (409); admin sees QA bookings; payment history shows refund; traveller notified | PASS (4) |
+| W16 | Cleanup: QA trip deleted; QA package archived and no longer public | PASS (3) |
+| | **Total** | **46 / 46 PASS** |
+
+Existing data checked afterwards (read-only): 14 destinations, 10 published packages, 14 approved reviews, Santorini still
+2 reviews at 4.5 — unchanged.
+
+### Every database change made by the testing on 6 December (afternoon)
+
+| Change | Records |
+|---|---|
+| Existing user updated | `admin@voyara.demo`: `lastLoginAt` only (approved) |
+| New QA users | 4 workflow accounts (`qa.wf.*@example.com`), 2 live-test accounts, 2 screenshot accounts, 1 fix-test account — all `@example.com`, no deletion endpoint exists, so they remain |
+| New QA package | "QA Workflow Package" — archived (not public). A "QA Live Package" draft from the live test — never submitted, not public |
+| New QA bookings | 3 (`VYR-FKQN-YDHH` cancelled with refund, one rejected with refund, one unpaid cancelled) — all on the QA package |
+| QA trips | Created and deleted again (workflow trip, screenshot trip, live-test trip) |
+| Notifications | New records only: to QA users, and to each admin account ("New partner registered" ×3, "Package awaiting review" ×1) |
+| Activity lines | New records for QA users and the demo admin ("Set QA package to published/archived") |
+| Not changed | No existing booking, payment, review, package, destination or other user was modified, deleted or reset |
+
+### Still open
+
+| Item | Status | Why |
+|---|---|---|
+| New reviews and review moderation on QA data | BLOCKED | A review needs a completed booking; completion needs a departure date in the past, and departures cannot be created in the past. Moderating existing reviews would change existing data |
+| Live site running the fixes | After the owner pushes | Render and Vercel redeploy from GitHub |
+
+## Earlier summary (6 December 2026, morning)
+
 
 PASS = checked and correct. FAIL = checked and wrong. BLOCKED = could not run because of the state of the test data (not a
 defect). NOT VERIFIED = not checked, with the reason.

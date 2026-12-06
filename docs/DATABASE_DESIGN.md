@@ -73,6 +73,7 @@ User (traveller) ──< Trip ──< ItineraryItem
 | `passwordResetToken` | String | no | store a **hash** of the token, not the token itself |
 | `passwordResetExpires` | Date | no | e.g. now + 30 minutes |
 | `lastLoginAt` | Date | no | |
+| `passwordChangedAt` | Date | no | `select: false`; set when the password changes; JWTs issued earlier are rejected |
 
 **Indexes:** `{ email: 1 }` unique · `{ role: 1, status: 1 }` for admin lists.
 **Ownership:** a user reads/updates only their own profile; admin can list, suspend and change roles.
@@ -227,6 +228,7 @@ adds, edits, deletes and reorders items individually.
 | `partnerNote` | String | no | reason when rejecting |
 | `statusHistory` | [Object] | no | `{ status, at: Date, by: ObjectId }` — powers activity history |
 | `idempotencyKey` | String | no | sent by the client per booking attempt; prevents duplicate submissions |
+| `paymentLockedAt` | Date | no | set only while a demo payment is in progress; stops two simultaneous payments of the same booking (cleared afterwards; a lock older than 60 s counts as abandoned) |
 
 **Status machine**
 
