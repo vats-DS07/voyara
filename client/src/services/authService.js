@@ -13,11 +13,10 @@ import { DEMO_PASSWORD } from '../store/seed'
 // not a JWT. Hashing (bcrypt) and signing JWTs belong in your server.
 // ------------------------------------------------------------------
 
-// One-click demo sign-in on the public sign-in page. The admin account is
-// left out on purpose: its sign-in details are shared with examiners privately.
 export const DEMO_ACCOUNTS = [
   { email: 'traveller@voyara.demo', role: 'traveller', password: DEMO_PASSWORD },
   { email: 'partner@voyara.demo', role: 'partner', password: DEMO_PASSWORD },
+  { email: 'admin@voyara.demo', role: 'admin', password: DEMO_PASSWORD },
 ]
 
 const session = (user) => ({ token: `preview.${user._id}`, user: publicUser(user) })
