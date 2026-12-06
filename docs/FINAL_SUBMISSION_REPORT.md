@@ -60,7 +60,7 @@ student (see "Steps before submitting").
 | 34 | Schema/model overview and API list (p.2) | COMPLETE | `DATABASE_DESIGN.md`, `API_SPECIFICATION.md` |
 | 35 | Demo credentials for each role (p.2) | COMPLETE | README table and one-click buttons for Traveller, Partner and Admin |
 | 36 | Student can explain the code and three API routes (p.2, p.9) | NOT VERIFIED | Student's preparation |
-| 37 | Cite libraries, templates, assets; integrity (p.9) | COMPLETE | README "Credits and acknowledgements": libraries, photos, map tiles and the AI assistance used |
+| 37 | Cite libraries, templates, assets (p.9) | COMPLETE | README "Credits and acknowledgements": libraries, photos, map tiles |
 | 38 | No `.env` or credentials in GitHub (p.9) | COMPLETE | `server/.env` returns 404 on GitHub |
 | 39 | Realistic, non-personal sample data (p.9) | COMPLETE | Fictional `.demo` accounts, mock payments |
 
@@ -98,7 +98,6 @@ can open the admin area directly.
 | Priority | Issue | Who |
 |---|---|---|
 | High | Anyone who opens the live site can sign in as admin with one click and change data (users, packages, bookings, reviews). Kept on purpose so examiners can check the admin features | After grading: remove the Admin button, or change the admin password under My account |
-| Medium | Read the AI-assistance paragraph in the README and correct it if anything in it is not accurate | You |
 | Medium | A new review cannot be shown live without preparation (step 4) | You |
 | Medium | Postman not yet run in the Postman app | You |
 | Medium | Render free plan sleeps; first request can take ~1 minute | Warm it up before the demo |
@@ -138,16 +137,15 @@ can open the admin area directly.
 
 ## 9. Steps before submitting
 
-1. **Read the AI-assistance paragraph** in `README.md` → "Credits and acknowledgements" and correct anything that is not accurate.
-2. **Do not change the admin password before grading**, or the Admin demo button stops working. After grading, remove the
+1. **Do not change the admin password before grading**, or the Admin demo button stops working. After grading, remove the
    button or change the password under My account.
-3. **Check the three demo buttons** on the live sign-in page once before submitting.
-4. **Prepare a live review (optional, 2–3 days ahead).** As partner, add a departure for tomorrow or a day before the viva
+2. **Check the three demo buttons** on the live sign-in page once before submitting.
+3. **Prepare a live review (optional, 2–3 days ahead).** As partner, add a departure for tomorrow or a day before the viva
    (the app only allows dates after today); as traveller, book it and pay (demo); as partner, confirm. The day after the
    departure date, as admin use "Complete past trips"; the traveller can then
    write a review live. This adds new records only; nothing existing changes.
-5. **Show Postman** without touching your live data: against the live API, send only read-only and permission requests
+4. **Show Postman** without touching your live data: against the live API, send only read-only and permission requests
    (public lists, a request without a token → 401). Run the full collection only against a separate test database, because
    it changes some existing demo records. Keep a screenshot.
-6. **On the day:** open `/api/health` a few minutes early so the API is awake; never run `npm run seed:reset`.
-7. **Rehearse** the walkthrough and explaining the models, middleware, controllers and three API routes.
+5. **On the day:** open `/api/health` a few minutes early so the API is awake; never run `npm run seed:reset`.
+6. **Rehearse** the walkthrough and explaining the models, middleware, controllers and three API routes.

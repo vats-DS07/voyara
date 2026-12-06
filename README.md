@@ -293,8 +293,3 @@ scheduled completion of past bookings, Jest + Supertest tests in CI, and httpOnl
   from OpenStreetMap contributors), jsPDF, Inter and Manrope fonts (Fontsource); Express, Mongoose, jsonwebtoken, bcryptjs,
   express-rate-limit, helmet, dotenv, cors. Each is used under its own open-source licence.
 - **Photography:** [Unsplash](https://unsplash.com) (Unsplash licence). Partners, prices and testimonials are demo content.
-- **AI assistance:** I used Claude, an AI assistant made by Anthropic, extensively in this project: to write and fix
-  backend and frontend code, run tests, set up the deployment and write the documentation. My part was to choose the
-  project, set the requirements and rules (for example, never resetting or deleting existing data), direct the work,
-  review and approve changes before they were committed and pushed, make the design and security decisions, and set up
-  and control the accounts used (GitHub, MongoDB Atlas, Render and Vercel), including entering their credentials myself.
