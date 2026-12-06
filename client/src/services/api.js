@@ -15,7 +15,8 @@ export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
 const api = axios.create({
   baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 15000,
+  // The API runs on Render's free plan, which sleeps when idle and can take up to a minute to wake up.
+  timeout: 60000,
 })
 
 // Attach the JWT (stored after login) to every request.
@@ -32,7 +33,15 @@ const AUTH_FORMS = ['/auth/login', '/auth/register', '/auth/forgot-password', '/
 //   { status, message, errors }   — `errors` maps field names to messages.
 api.interceptors.response.use(
   (res) => res,
-  (error) => {
+  async (error) => {
+    // Server asleep or unreachable: retry a read-only (GET) request once after a short pause.
+    // Requests that change data are never retried, so nothing can be sent twice.
+    const cfg = error.config
+    if (cfg && !error.response && (cfg.method || 'get') === 'get' && !cfg._retried) {
+      cfg._retried = true
+      await new Promise((resolve) => setTimeout(resolve, 3000))
+      return api(cfg)
+    }
     const status = error.response?.status
     const body = error.response?.data
     const message =
