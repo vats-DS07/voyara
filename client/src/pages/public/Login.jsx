@@ -110,7 +110,7 @@ export default function Login() {
           <p className="mt-1 text-xs leading-5 text-mist">
             {USE_MOCK ? 'The backend is not connected yet. Pick an account to fill the form.' : 'Created by the seed script for demonstrations. Pick an account to fill the form.'}
           </p>
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="mt-3 grid grid-cols-2 gap-2">
             {DEMO_ACCOUNTS.map((a) => (
               <button
                 key={a.email}

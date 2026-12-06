@@ -16,7 +16,7 @@ export default function PlatformSettings() {
   const res = useResource(() => getSettings(), [])
   return (
     <>
-      <PageTitle title="Settings" body="Platform settings and your own administrator account." />
+      <PageTitle title="Platform settings" body="Settings for the whole platform. Your own name and password are under My account." />
       {res.loading ? <LoadingState /> : <PlatformForm key={JSON.stringify(res.data)} settings={res.data} />}
       {USE_MOCK && <DemoReset />}
       <div className="mt-10 border-t border-ivory-200 pt-8">

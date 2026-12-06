@@ -133,6 +133,7 @@ export default function App() {
                     <Route path="reports" element={<AdminReports />} />
                     <Route path="notifications" element={<Notifications />} />
                     <Route path="settings" element={<PlatformSettings />} />
+                    <Route path="account" element={<Settings />} />
                     <Route path="*" element={<Navigate to="/admin" replace />} />
                   </Route>
                 </Routes>

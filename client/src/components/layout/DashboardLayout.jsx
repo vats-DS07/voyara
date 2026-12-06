@@ -42,7 +42,8 @@ export const NAV = {
     { to: '/admin/reviews', label: 'Review moderation', icon: ShieldCheck },
     { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
     { to: '/admin/notifications', label: 'Notifications', icon: Bell, badge: true },
-    { to: '/admin/settings', label: 'Settings', icon: Settings },
+    { to: '/admin/settings', label: 'Platform settings', icon: Settings },
+    { to: '/admin/account', label: 'My account', icon: UserCog },
   ],
 }
 
@@ -258,7 +259,7 @@ export default function DashboardLayout() {
                     <p className="truncate text-sm font-semibold">{user.name}</p>
                     <p className="truncate text-xs text-mist">{user.email}</p>
                   </div>
-                  <Link role="menuitem" to={`${base}/settings`} onClick={() => setMenu(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-ivory-100">
+                  <Link role="menuitem" to={user.role === 'admin' ? '/admin/account' : `${base}/settings`} onClick={() => setMenu(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-ivory-100">
                     <UserCog className="size-4" /> Profile & settings
                   </Link>
                   <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-ivory-100">
