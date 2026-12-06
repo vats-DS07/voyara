@@ -115,7 +115,7 @@ Then put the Vercel address in Render's `CLIENT_URL` (both addresses may be list
 
 - [ ] `/api/health` answers `ok`
 - [ ] Home, destinations and packages load real data (no "Cannot reach the server")
-- [ ] Sign in as traveller and partner (demo buttons) and as admin (sign-in details shared privately)
+- [ ] Sign in as traveller, partner and admin (demo buttons)
 - [ ] Register a new traveller, refresh the page and stay signed in
 - [ ] Create a trip, refresh, and check it is still there
 - [ ] Book a package: failed demo payment, then successful demo payment; partner confirms

@@ -123,5 +123,5 @@ reviews, profile/settings).
 | Cite libraries, templates and assets; disclose assistance as your university requires | **PARTIALLY COMPLETE** — README "Credits and acknowledgements" lists the libraries, Unsplash photos, OpenStreetMap tiles and states that Claude (AI assistant) helped; **you must edit that paragraph** to describe your own contribution accurately |
 | No `.env`, keys or passwords committed | **COMPLETE** — staged file list checked before the first commit; `server/.env` absent from GitHub |
 | Realistic sample data, no real personal or payment data | **COMPLETE** — fictional `.demo` accounts, mock payments only |
-| README, schema, API list, demo credentials | **COMPLETE** — README now also has problem statement, objectives, architecture, model overview, limitations and future scope. Traveller and partner credentials are in the README; if the pending admin-login change is approved, give the admin credentials to the examiner privately (the handbook asks for credentials for each role) |
+| README, schema, API list, demo credentials | **COMPLETE** — README now also has problem statement, objectives, architecture, model overview, limitations and future scope. Credentials for all three roles are in the README, and the sign-in page has a one-click button for each |
 | Live deployment link | **COMPLETE** — https://voyara-dun.vercel.app |

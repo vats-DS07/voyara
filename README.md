@@ -168,8 +168,7 @@ Checks that need fresh demo data, or that would change existing reviews or booki
 run. The tests add their own QA records only.
 
 **Postman:** import `docs/postman/VOYARA.postman_collection.json` and `docs/postman/VOYARA-local.postman_environment.json`,
-pick the *VOYARA local* environment, enter the admin password in the collection variable `adminPassword`, and run the
-collection in order (Runner). Tokens and ids are saved automatically. The full run adds QA records **and changes some
+pick the *VOYARA local* environment and run the collection in order (Runner). Tokens and ids are saved automatically. The full run adds QA records **and changes some
 existing demo records** (for example the demo traveller's profile, notification read status and seats on a demo package),
 so run it in full only against a separate test database, never against the live one.
 
@@ -197,9 +196,10 @@ Created by `npm run seed` (passwords stored as bcrypt hashes):
 |---|---|---|
 | Traveller | traveller@voyara.demo | Voyara@123 |
 | Travel partner | partner@voyara.demo | Voyara@123 |
+| Admin | admin@voyara.demo | Voyara@123 |
 
-The sign-in page has buttons that fill these in. The seed also creates one admin account; its sign-in details are not
-published and are shared with examiners privately. More (same password): `meera@`, `daniel@` (travellers), `ritu@` (suspended),
+The sign-in page has buttons that fill these in. If you change the admin password under **My account**, the Admin button
+stops working; sign in by typing the new password instead. More (same password): `meera@`, `daniel@` (travellers), `ritu@` (suspended),
 `northbound@`, `saffron@`, `tidewater@`, `monsoon@voyara.demo` (partners). `npm run seed:reset` in `server/` would restore the
 original demo data, but **it deletes everything in the database first**, including all reviews and bookings.
 

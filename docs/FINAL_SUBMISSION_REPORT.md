@@ -58,7 +58,7 @@ student (see "Steps before submitting").
 | 32 | README with overview, features, stack, setup, env names (p.2) | COMPLETE | Now also problem statement, objectives, architecture, models, limitations |
 | 33 | Live deployment link (p.2) | COMPLETE | https://voyara-dun.vercel.app |
 | 34 | Schema/model overview and API list (p.2) | COMPLETE | `DATABASE_DESIGN.md`, `API_SPECIFICATION.md` |
-| 35 | Demo credentials for each role (p.2) | COMPLETE | In the README now; see step 1 if the admin change is approved |
+| 35 | Demo credentials for each role (p.2) | COMPLETE | README table and one-click buttons for Traveller, Partner and Admin |
 | 36 | Student can explain the code and three API routes (p.2, p.9) | NOT VERIFIED | Student's preparation |
 | 37 | Cite libraries, templates, assets; integrity (p.9) | PARTIAL | README credits; edit the AI-assistance paragraph |
 | 38 | No `.env` or credentials in GitHub (p.9) | COMPLETE | `server/.env` returns 404 on GitHub |
@@ -89,14 +89,15 @@ student (see "Steps before submitting").
 
 Payment race on the same booking; old tokens valid after a password change; invalid ids and filters causing 500s; missing
 Helmet headers and `X-Powered-By`; no sign-up rate limit; session lost after changing the password; home "read time" labels;
-documentation brought up to date. Pending your approval: removal of the one-click admin sign-in and its published password,
-and a new admin **My account** page (`/admin/account`) where an admin changes its own name, phone and password.
+documentation brought up to date; new admin **My account** page (`/admin/account`) where an admin changes its own name,
+phone and password. The one-click Admin demo button was removed and then restored at the student's request, so examiners
+can open the admin area directly.
 
 ## 5. Issues remaining
 
 | Priority | Issue | Who |
 |---|---|---|
-| High | The admin account still uses the same password as the public demo accounts, and its email can be found in the website's code. Removing the button hides the admin sign-in but does not lock it; only a separate admin password does | You, after deploy (step 1) |
+| High | Anyone who opens the live site can sign in as admin with one click and change data (users, packages, bookings, reviews). Kept on purpose so examiners can check the admin features | After grading: remove the Admin button, or change the admin password under My account |
 | High | AI-assistance paragraph in the README must state your real contribution | You |
 | Medium | A new review cannot be shown live without preparation (step 4) | You |
 | Medium | Postman not yet run in the Postman app | You |
@@ -118,12 +119,9 @@ and a new admin **My account** page (`/admin/account`) where an admin changes it
 
 ## 7. GitHub and deployment status
 
-- GitHub: private `vats-DS07/voyara`, `main` at `f2b8405` (4 commits), no `.env`.
-- Render API: `f2b8405` live, health `ok`. Vercel site: `f2b8405` production, Ready.
-- Uncommitted, awaiting approval: commit 1, the admin account and sign-in change (`authService.js`, `Login.jsx`, `App.jsx`,
-  `DashboardLayout.jsx`, `PlatformSettings.jsx`); commit 2, documentation (`README.md`, `docs/DATABASE_DESIGN.md`,
-  `docs/TEST_REPORT.md`, `docs/DEPLOYMENT.md`, `docs/HANDBOOK_COMPLIANCE.md`, `docs/FINAL_SUBMISSION_REPORT.md`,
-  `docs/postman/VOYARA.postman_collection.json`).
+- GitHub: private `vats-DS07/voyara`, branch `main`, no `.env`. Every push to `main` redeploys the website (Vercel); the API
+  (Render) redeploys when something in `server/` changes.
+- Render API: live, health `ok`. Vercel site: live, production.
 
 ## 8. Submission documentation checklist
 
@@ -140,12 +138,10 @@ and a new admin **My account** page (`/admin/account`) where an admin changes it
 
 ## 9. Steps before submitting
 
-1. **Approve and deploy the admin changes, then give the admin its own password.** The README no longer lists admin
-   credentials, so give them to the examiner privately (the handbook asks for credentials for each role). After the deploy,
-   sign in as admin, open **My account** and set a new admin password that differs from the public demo password. Only you should choose and
-   type it.
-2. **Edit the AI-assistance paragraph** in `README.md` → "Credits and acknowledgements" so it describes your own work truthfully.
-3. **Approve the commit and push** of the pending changes; check that Render and Vercel redeploy.
+1. **Edit the AI-assistance paragraph** in `README.md` → "Credits and acknowledgements" so it describes your own work truthfully.
+2. **Do not change the admin password before grading**, or the Admin demo button stops working. After grading, remove the
+   button or change the password under My account.
+3. **Check the three demo buttons** on the live sign-in page once before submitting.
 4. **Prepare a live review (optional, 2–3 days ahead).** As partner, add a departure for tomorrow or a day before the viva
    (the app only allows dates after today); as traveller, book it and pay (demo); as partner, confirm. The day after the
    departure date, as admin use "Complete past trips"; the traveller can then

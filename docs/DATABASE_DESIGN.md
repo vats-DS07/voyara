@@ -339,9 +339,8 @@ not 403 — so other users' ids are not revealed.
 
 `server/seed/seed.js` loads `server/seed/demoData.json` (fictional data): 10 users (4 travellers incl. one suspended,
 5 partners, 1 admin), 14 destinations, 12 packages (10 published, 1 pending review, 1 draft), 20 bookings in every status,
-13 approved reviews, 3 trips with itinerary items and expenses, saved items and notifications. The traveller and partner
-demo accounts use the password `Voyara@123`; the admin account's sign-in details are shared with examiners privately. All
-passwords are stored as bcrypt hashes. The JSON uses short labels (`k01`, `u-traveller`); the script turns each into a
+13 approved reviews, 3 trips with itinerary items and expenses, saved items and notifications. Every demo account gets the
+password `Voyara@123`, stored as a bcrypt hash. The JSON uses short labels (`k01`, `u-traveller`); the script turns each into a
 real ObjectId and keeps the references consistent, then recalculates package ratings.
 
 - `npm run seed` — loads the data only if the database is empty.

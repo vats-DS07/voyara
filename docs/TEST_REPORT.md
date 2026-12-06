@@ -225,7 +225,7 @@ as above). Running it in the Postman app or with Newman is **NOT VERIFIED**.
 Searched every text file of the project on the PC (root, `server/` without `node_modules` and `.env`, `docs/`, `client/` config
 files) and the full working copy for database user names, `mongodb://` / `mongodb+srv://` strings containing a user and password,
 cluster host names and JWT secrets: **none found** apart from the placeholder in `server/README.md`. `server/.env` exists only on
-the PC and is ignored by Git (`.env` and `.env.*`, except `.env.example`). The traveller and partner demo password and the QA
+the PC and is ignored by Git (`.env` and `.env.*`, except `.env.example`). The demo password for the seeded accounts and the QA
 test password used by the tests are published demo values, not secrets.
 
 ### Every check (run as `voyara_app`)
