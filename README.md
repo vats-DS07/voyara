@@ -9,6 +9,21 @@ administrators moderate the platform.
 > Voyara is a demonstration project. It does not sell real airline or hotel reservations, payment is a clearly labelled
 > **demo payment**, and no card details are ever collected.
 
+## Problem statement
+
+Planning a trip usually means juggling several places at once: inspiration on one site, a day plan in a notes app, package
+offers from different agencies, and booking confirmations in email. Travellers lose track of what is planned and what is
+actually booked, and small travel partners have no simple way to publish packages, manage seats and answer requests.
+
+## Objectives
+
+1. Let travellers discover destinations and packages with search and filters, including the best time to visit.
+2. Let travellers plan a trip with dates, travellers and a day-wise itinerary they can edit and reorder.
+3. Provide a complete booking workflow: request, availability check, booking reference, simulated payment, partner
+   confirmation, cancellation and review after the trip.
+4. Give travel partners and administrators their own dashboards to manage packages, bookings, users, reviews and reports.
+5. Keep all data in MongoDB behind a secure REST API with JWT sign-in, bcrypt passwords and role and ownership checks.
+
 ## Current status
 
 Full-stack: the React frontend talks to the Express + MongoDB Atlas API in `server/`, with real registration, bcrypt-hashed
@@ -38,7 +53,8 @@ refund · turn a booking into a trip plan · payment history · reviews · notif
 
 **Admin:** platform overview · users and partners (suspend, reactivate, verify) · destinations (add, edit, hide, delete) ·
 package moderation (publish, request changes, feature, archive) · all bookings (status changes with audit note, complete past
-trips) · review moderation · reports with CSV export · platform settings (pause bookings, partner sign-ups). (The "reset demo data" button appears only in the optional browser-only preview mode, `VITE_USE_MOCK=true`; it never touches MongoDB.)
+trips) · review moderation · reports with CSV export · platform settings (pause bookings, partner sign-ups) · own account
+(name, phone, password). (The "reset demo data" button appears only in the optional browser-only preview mode, `VITE_USE_MOCK=true`; it never touches MongoDB.)
 
 **Everywhere:** toasts, confirmation dialogs, loading, empty and error states, pagination, filters, notification bell, responsive
 layouts from 360 px phones to desktop.
@@ -48,9 +64,26 @@ layouts from 360 px phones to desktop.
 | Layer | Stack |
 |---|---|
 | Frontend | React 19, Vite, Tailwind CSS 4, React Router, Axios, Lucide icons, Recharts, Context API, Leaflet (maps), jsPDF (PDFs) |
-| Backend | Node.js 20.19+, Express 5, MongoDB Atlas, Mongoose 9, JSON Web Tokens, bcryptjs, express-rate-limit, dotenv, CORS |
+| Backend | Node.js 20.19+, Express 5, MongoDB Atlas, Mongoose 9, JSON Web Tokens, bcryptjs, express-rate-limit, helmet, dotenv, CORS |
 | Tools | VS Code, Git, GitHub, Postman |
 | Deployment | Vercel (client), Render (API) |
+
+## Architecture
+
+```
+Browser ── React app (client/, Vercel)
+              pages → services/*.js → Axios (adds "Authorization: Bearer <JWT>")
+                                 │  HTTPS, JSON
+                                 ▼
+           Express API (server/, Render)
+              app.js → routes/*.js → middleware (protect, authorize, rate limits) → controllers/*.js
+                                 │  Mongoose models (server/models/)
+                                 ▼
+           MongoDB Atlas (database "voyara", app user with readWrite on that database only)
+```
+
+React never talks to the database directly. Every request goes through the API, which checks the token, the role and who
+owns the record before it reads or writes anything.
 
 ## Folder structure
 
@@ -90,6 +123,8 @@ VOYARA/
 │   ├── BACKEND_ROADMAP.md        module order and dependencies
 │   ├── VIVA_GUIDE.md             backend concepts explained + likely viva questions
 │   ├── DEPLOYMENT.md             GitHub, Render and Vercel steps
+│   ├── FINAL_SUBMISSION_REPORT.md  handbook checklist, test results, remaining actions
+│   ├── screenshots/              screenshots of the live application
 │   └── postman/                  Postman collection + local environment
 ├── start-voyara.bat         one-click start on Windows
 ├── change-database-user.bat change the database user/password in server/.env
@@ -133,7 +168,10 @@ Checks that need fresh demo data, or that would change existing reviews or booki
 run. The tests add their own QA records only.
 
 **Postman:** import `docs/postman/VOYARA.postman_collection.json` and `docs/postman/VOYARA-local.postman_environment.json`,
-pick the *VOYARA local* environment and run the collection in order (Runner). Tokens and ids are saved automatically.
+pick the *VOYARA local* environment, enter the admin password in the collection variable `adminPassword`, and run the
+collection in order (Runner). Tokens and ids are saved automatically. The full run adds QA records **and changes some
+existing demo records** (for example the demo traveller's profile, notification read status and seats on a demo package),
+so run it in full only against a separate test database, never against the live one.
 
 ### Environment variables
 
@@ -159,9 +197,9 @@ Created by `npm run seed` (passwords stored as bcrypt hashes):
 |---|---|---|
 | Traveller | traveller@voyara.demo | Voyara@123 |
 | Travel partner | partner@voyara.demo | Voyara@123 |
-| Admin | admin@voyara.demo | Voyara@123 |
 
-The sign-in page has buttons that fill these in. More (same password): `meera@`, `daniel@` (travellers), `ritu@` (suspended),
+The sign-in page has buttons that fill these in. The seed also creates one admin account; its sign-in details are not
+published and are shared with examiners privately. More (same password): `meera@`, `daniel@` (travellers), `ritu@` (suspended),
 `northbound@`, `saffron@`, `tidewater@`, `monsoon@voyara.demo` (partners). `npm run seed:reset` in `server/` would restore the
 original demo data, but **it deletes everything in the database first**, including all reviews and bookings.
 
@@ -194,6 +232,21 @@ Full detail in [`docs/API_SPECIFICATION.md`](docs/API_SPECIFICATION.md).
 | Admin | `/api/admin` (includes `/api/admin/system`: database name, database user and roles, no password) |
 | Public | `/api/health`, `/api/contact`, `/api/newsletter`, `/api/settings/public` |
 
+## Database models
+
+Full detail, with fields, indexes and relationships, in [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md).
+
+| Model | Holds | Main references |
+|---|---|---|
+| User | Travellers, partners and admins; bcrypt password hash, role, status, interests, saved travellers, partner profile | — |
+| Destination | Name, description, images, categories, best months, coordinates | — |
+| Package | Title, inclusions, price per person, group size, images, day plan, departures (dates and seats), status | partner → User, destination → Destination |
+| Trip | Title, dates, travellers, budget, status | traveller → User, destination → Destination |
+| ItineraryItem | Day, order, title, time, place, notes | trip → Trip |
+| Booking | Reference, departure date, travellers, total, status, demo payment details, status history | traveller → User, partner → User, package → Package |
+| Review | Rating, comment, moderation status, partner reply | booking → Booking, package → Package, traveller → User |
+| Supporting | SavedItem, Notification, Expense, Activity, Message, Settings, Subscriber | user / trip as relevant |
+
 ## Design system
 
 Defined once in `client/src/index.css` (`@theme`) and used everywhere through Tailwind classes:
@@ -219,6 +272,28 @@ account ("Asha") with a QA trip, not real customer data.
 | Trip planner | ![Trip planner](docs/screenshots/06-trip-planner.jpg) |
 | Phone width, 390 px (trip, destination, packages) | ![Mobile](docs/screenshots/07-mobile-390px.jpg) |
 
-## Credits
+## Limitations and future scope
 
-Photography from [Unsplash](https://unsplash.com) (Unsplash licence). Partners, prices and testimonials are demo content.
+- **Payment is simulated.** There is no payment gateway; `POST /api/payments/mock` accepts only a demo "success" or
+  "failure" outcome.
+- **No email service.** Password-reset links are printed in the API terminal only when running locally (not in
+  production), so on the live site a forgotten password cannot be reset by the user; notifications are in-app only.
+- **Package images** are chosen from a photo library or given as URLs; there is no file upload.
+- **Bookings are completed by an admin action** ("complete past trips"), not by a scheduled job.
+- **Render free plan:** the API sleeps when idle, so the first request can take up to a minute.
+- **The token is kept in `localStorage`**, which is simple but readable by scripts on the page; httpOnly cookies would be safer.
+- **API tests** are a script (`server/tests/api.test.js`) run against a running server, not an automated test framework.
+
+Future scope: real email (password reset, booking emails), image upload to cloud storage, a sandbox payment gateway,
+scheduled completion of past bookings, Jest + Supertest tests in CI, and httpOnly cookie sessions.
+
+## Credits and acknowledgements
+
+- **Libraries:** React, React Router, Vite, Tailwind CSS, Axios, Lucide icons, Recharts, Leaflet and React Leaflet (map tiles
+  from OpenStreetMap contributors), jsPDF, Inter and Manrope fonts (Fontsource); Express, Mongoose, jsonwebtoken, bcryptjs,
+  express-rate-limit, helmet, dotenv, cors. Each is used under its own open-source licence.
+- **Photography:** [Unsplash](https://unsplash.com) (Unsplash licence). Partners, prices and testimonials are demo content.
+- **AI assistance:** this project was built with help from Claude, an AI assistant made by Anthropic. It was used for
+  writing and fixing code (backend and frontend), testing, deployment set-up and documentation. *[Student: edit this
+  paragraph so it states exactly which parts you wrote yourself, which parts you directed and reviewed, and follow your
+  university's rules on declaring AI assistance.]*

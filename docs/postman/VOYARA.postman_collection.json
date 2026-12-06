@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "38e77a4e-7d14-5d9d-8f9d-14e53a0064ce",
     "name": "VOYARA API",
-    "description": "End-to-end requests for the VOYARA REST API: authentication, three roles, permissions, CRUD, bookings with the demo payment, reviews and admin.\n\nRun the whole collection in order (Collection Runner or `npx newman run`). It uses the seeded demo accounts, so start from fresh demo data (`npm run seed:reset` in server/). It creates QA records; run `npm run seed:reset` again afterwards to remove them.\n\nVariables: `baseUrl` (default http://localhost:5000/api) and `demoPassword` (the documented demo password). Tokens and ids are filled in automatically while the collection runs. No real secrets are stored here.",
+    "description": "End-to-end requests for the VOYARA REST API: authentication, three roles, permissions, CRUD, bookings with the demo payment, reviews and admin.\n\nRun the whole collection in order (Collection Runner or `npx newman run`). It uses the seeded demo accounts. Some requests expect fresh demo data and fail on a database that has been used. Never run `npm run seed:reset` on a database whose data you want to keep: it deletes everything first. The collection creates QA records and changes some existing demo records (the demo traveller's profile, notification read status, seats on a demo package), so run it in full only against a separate test database.\n\nVariables: `baseUrl` (default http://localhost:5000/api), `demoPassword` (the published traveller and partner demo password) and `adminPassword` (empty; enter the admin password you were given before running the admin requests). Tokens and ids are filled in automatically while the collection runs. No real secrets are stored here.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -554,7 +554,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@voyara.demo\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "raw": "{\n  \"email\": \"admin@voyara.demo\",\n  \"password\": \"{{adminPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5086,6 +5086,10 @@
     {
       "key": "demoPassword",
       "value": "Voyara@123"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
     },
     {
       "key": "runId",
