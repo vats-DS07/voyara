@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   VOYARA DESIGN TOKENS
+   Every colour, font, radius and shadow used in the app lives here.
+   Change a token once and the whole interface follows.
+------------------------------------------------------------------- */
+@theme {
+  /* Typography */
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Midnight navy — primary brand surface and text */
+  --color-navy-950: #0a1322;
+  --color-navy-900: #0f1a2c;
+  --color-navy-800: #16243a;
+  --color-navy-700: #22334d;
+  --color-navy-600: #34465f;
+
+  /* Neutrals — charcoal, graphite, mist */
+  --color-charcoal: #24272c;
+  --color-graphite: #4a4f57;
+  --color-mist: #858a93;
+
+  /* Muted ivory — page background and light surfaces */
+  --color-ivory-50: #f8f6f1;
+  --color-ivory-100: #f1ede4;
+  --color-ivory-200: #e5dfd2;
+  --color-ivory-300: #d4ccbb;
+
+  /* Champagne gold — primary accent (actions, highlights) */
+  --color-gold-100: #f3ead7;
+  --color-gold-300: #ddc799;
+  --color-gold-500: #c2a36b;
+  --color-gold-600: #a88952;
+  --color-gold-700: #86693a;
+
+  /* Muted teal — secondary accent (status, success, information) */
+  --color-teal-50: #e9f1f0;
+  --color-teal-100: #d4e5e3;
+  --color-teal-500: #3f7a78;
+  --color-teal-600: #33625f;
+  --color-teal-700: #284d4b;
+
+  /* Feedback */
+  --color-danger-50: #fbeeec;
+  --color-danger-500: #b4513f;
+  --color-warning-50: #fbf3e4;
+  --color-warning-500: #b07d2a;
+
+  /* Radii — larger for imagery, smaller for controls */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-media: 20px;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(15 26 44 / 0.04), 0 8px 24px -14px rgb(15 26 44 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(15 26 44 / 0.06), 0 28px 56px -24px rgb(15 26 44 / 0.4);
+  --shadow-ticket: 0 30px 60px -30px rgb(10 19 34 / 0.55), 0 2px 8px rgb(10 19 34 / 0.08);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory-50 font-sans text-navy-900 antialiased;
+    overflow-x: clip;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-gold-300 text-navy-900;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Grid items may shrink below their content width (prevents phone overflow). */
+  .grid > * {
+    min-width: 0;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+  .text-eyebrow {
+    @apply text-sm font-medium text-gold-700;
+  }
+  .text-body {
+    @apply text-[15px] leading-7 text-graphite;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-navy-800;
+  }
+  .field-input {
+    @apply w-full rounded-[var(--radius-control)] border border-ivory-300 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-mist transition-colors outline-none focus:border-navy-600 focus:ring-4 focus:ring-gold-100;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-danger-500 focus:ring-danger-50;
+  }
+  /* Perforation used by the boarding-pass search bar */
+  .perforation {
+    background-image: radial-gradient(circle, var(--color-ivory-300) 1.5px, transparent 1.6px);
+    background-size: 2px 9px;
+    background-repeat: repeat-y;
+    background-position: center;
+  }
+  .img-cover {
+    @apply h-full w-full object-cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero load sequence — the one orchestrated motion moment on the site */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+}
+@keyframes zoom-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.animate-settle {
+  animation: zoom-settle 2.4s var(--ease-out-soft) both;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.animate-toast {
+  animation: toast-in 0.25s var(--ease-out-soft) both;
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-ivory-100) 0%, var(--color-ivory-200) 50%, var(--color-ivory-100) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}

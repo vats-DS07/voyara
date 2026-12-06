@@ -1,0 +1,25 @@
+# Render Blueprint for the VOYARA API (Render → New → Blueprint → pick this repository).
+# Secrets are NOT stored here: Render asks for MONGODB_URI and CLIENT_URL when the Blueprint is created
+# (sync: false), and generates JWT_SECRET itself.
+services:
+  - type: web
+    name: voyara-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false

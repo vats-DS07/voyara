@@ -1,0 +1,3650 @@
+{
+ "users": [
+  {
+   "_id": "u-traveller",
+   "name": "Aarav Mehta",
+   "email": "traveller@voyara.demo",
+   "role": "traveller",
+   "status": "active",
+   "phone": "+91 98765 43210",
+   "interests": [
+    "mountains",
+    "heritage"
+   ],
+   "savedTravellers": [
+    {
+     "_id": "st1",
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "_id": "st2",
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "createdAt": "2026-03-12T00:00:00.000Z"
+  },
+  {
+   "_id": "u-meera",
+   "name": "Meera Iyer",
+   "email": "meera@voyara.demo",
+   "role": "traveller",
+   "status": "active",
+   "interests": [
+    "beaches"
+   ],
+   "savedTravellers": [],
+   "createdAt": "2026-05-02T00:00:00.000Z"
+  },
+  {
+   "_id": "u-daniel",
+   "name": "Daniel Okafor",
+   "email": "daniel@voyara.demo",
+   "role": "traveller",
+   "status": "active",
+   "interests": [
+    "adventure"
+   ],
+   "savedTravellers": [],
+   "createdAt": "2026-06-18T00:00:00.000Z"
+  },
+  {
+   "_id": "u-ritu",
+   "name": "Ritu Sharma",
+   "email": "ritu@voyara.demo",
+   "role": "traveller",
+   "status": "suspended",
+   "interests": [],
+   "savedTravellers": [],
+   "createdAt": "2026-07-21T00:00:00.000Z"
+  },
+  {
+   "_id": "p01",
+   "name": "Aurelia Journeys",
+   "email": "partner@voyara.demo",
+   "role": "partner",
+   "status": "active",
+   "phone": "+91 98000 00001",
+   "partnerProfile": {
+    "businessName": "Aurelia Journeys",
+    "city": "Mumbai",
+    "since": 2016,
+    "verified": true,
+    "website": "",
+    "description": "Aurelia Journeys designs small-group trips with local guides."
+   },
+   "createdAt": "2016-03-01T00:00:00.000Z"
+  },
+  {
+   "_id": "p02",
+   "name": "Northbound Expeditions",
+   "email": "northbound@voyara.demo",
+   "role": "partner",
+   "status": "active",
+   "phone": "+91 98000 00002",
+   "partnerProfile": {
+    "businessName": "Northbound Expeditions",
+    "city": "Bengaluru",
+    "since": 2019,
+    "verified": true,
+    "website": "",
+    "description": "Northbound Expeditions designs small-group trips with local guides."
+   },
+   "createdAt": "2019-03-01T00:00:00.000Z"
+  },
+  {
+   "_id": "p03",
+   "name": "Saffron Trails",
+   "email": "saffron@voyara.demo",
+   "role": "partner",
+   "status": "active",
+   "phone": "+91 98000 00003",
+   "partnerProfile": {
+    "businessName": "Saffron Trails",
+    "city": "Jaipur",
+    "since": 2012,
+    "verified": true,
+    "website": "",
+    "description": "Saffron Trails designs small-group trips with local guides."
+   },
+   "createdAt": "2012-03-01T00:00:00.000Z"
+  },
+  {
+   "_id": "p04",
+   "name": "Tidewater Escapes",
+   "email": "tidewater@voyara.demo",
+   "role": "partner",
+   "status": "active",
+   "phone": "+91 98000 00004",
+   "partnerProfile": {
+    "businessName": "Tidewater Escapes",
+    "city": "Kochi",
+    "since": 2018,
+    "verified": true,
+    "website": "",
+    "description": "Tidewater Escapes designs small-group trips with local guides."
+   },
+   "createdAt": "2018-03-01T00:00:00.000Z"
+  },
+  {
+   "_id": "p05",
+   "name": "Monsoon Routes",
+   "email": "monsoon@voyara.demo",
+   "role": "partner",
+   "status": "active",
+   "partnerProfile": {
+    "businessName": "Monsoon Routes",
+    "city": "Goa",
+    "since": 2024,
+    "verified": false,
+    "website": "",
+    "description": "Coastal and Western Ghats trips."
+   },
+   "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+   "_id": "u-admin",
+   "name": "Voyara Admin",
+   "email": "admin@voyara.demo",
+   "role": "admin",
+   "status": "active",
+   "createdAt": "2026-01-05T00:00:00.000Z"
+  }
+ ],
+ "destinations": [
+  {
+   "_id": "d01",
+   "slug": "santorini",
+   "name": "Santorini",
+   "country": "Greece",
+   "continent": "Europe",
+   "categories": [
+    "beaches",
+    "romance"
+   ],
+   "bestSeason": "April to October",
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "idealDuration": "4–5 days",
+   "startingPrice": 148000,
+   "tagline": "Whitewashed cliffs above a flooded caldera",
+   "description": "A volcanic crescent in the Aegean where villages spill down the caldera rim. Days move between black-sand beaches, wineries working ancient vines in basket-shaped coils, and the long, slow sunset over Oia.",
+   "highlights": [
+    "Sunset from Oia castle",
+    "Caldera boat day",
+    "Assyrtiko wine tasting",
+    "Akrotiri excavations"
+   ],
+   "images": [
+    "1570077188670-e3a8d69ac5ff",
+    "1613395877344-13d4a8e0d49e",
+    "1533105079780-92b9be482077"
+   ],
+   "coordinates": {
+    "lat": 36.3932,
+    "lng": 25.4615
+   },
+   "language": "Greek",
+   "currency": "Euro",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d02",
+   "slug": "kyoto",
+   "name": "Kyoto",
+   "country": "Japan",
+   "continent": "Asia",
+   "categories": [
+    "heritage"
+   ],
+   "bestSeason": "March to May, October to November",
+   "bestMonths": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "idealDuration": "4–6 days",
+   "startingPrice": 172000,
+   "tagline": "Temple lanes, tea houses and maple light",
+   "description": "Japan’s former imperial capital keeps more than a thousand temples within its hills. Walk the lanes of Higashiyama at dawn, take tea in a machiya townhouse and follow the lantern-lit streets of Gion after dark.",
+   "highlights": [
+    "Higashiyama at dawn",
+    "Fushimi Inari gates",
+    "Tea ceremony in a machiya",
+    "Arashiyama bamboo grove"
+   ],
+   "images": [
+    "1493976040374-85c8e12f0c0e",
+    "1528360983277-13d401cdc186"
+   ],
+   "coordinates": {
+    "lat": 35.0116,
+    "lng": 135.7681
+   },
+   "language": "Japanese",
+   "currency": "Yen",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d03",
+   "slug": "lauterbrunnen",
+   "name": "Lauterbrunnen",
+   "country": "Switzerland",
+   "continent": "Europe",
+   "categories": [
+    "mountains",
+    "adventure"
+   ],
+   "bestSeason": "June to September",
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "idealDuration": "3–5 days",
+   "startingPrice": 189000,
+   "tagline": "A valley of seventy-two waterfalls",
+   "description": "A glacial valley walled by sheer limestone, with the Jungfrau, Mönch and Eiger rising behind. Cog railways climb to car-free villages, and alpine trails connect meadows where the only sound is cowbells.",
+   "highlights": [
+    "Staubbach Falls",
+    "Mürren cliff village",
+    "Jungfraujoch railway",
+    "Lakes of Thun and Brienz"
+   ],
+   "images": [
+    "1530122037265-a5f1f91d3b99",
+    "1506905925346-21bda4d32df4",
+    "1464822759023-fed622ff2c3b"
+   ],
+   "coordinates": {
+    "lat": 46.5935,
+    "lng": 7.9091
+   },
+   "language": "German",
+   "currency": "Swiss franc",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d04",
+   "slug": "bali",
+   "name": "Bali",
+   "country": "Indonesia",
+   "continent": "Asia",
+   "categories": [
+    "beaches",
+    "wellness"
+   ],
+   "bestSeason": "April to October",
+   "bestMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "idealDuration": "6–8 days",
+   "startingPrice": 96000,
+   "tagline": "Water temples, rice terraces and slow mornings",
+   "description": "The Island of the Gods moves at the pace of its offerings: palm-leaf baskets set out each morning. Stay in the green interior around Ubud, then trade jungle for surf breaks and cliff-top temples in the south.",
+   "highlights": [
+    "Ulun Danu Beratan temple",
+    "Tegallalang rice terraces",
+    "Ubud wellness retreats",
+    "Uluwatu at sunset"
+   ],
+   "images": [
+    "1537996194471-e657df975ab4",
+    "1555400038-63f5ba517a47",
+    "1540541338287-41700207dee6"
+   ],
+   "coordinates": {
+    "lat": -8.4095,
+    "lng": 115.1889
+   },
+   "language": "Indonesian, Balinese",
+   "currency": "Rupiah",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d05",
+   "slug": "maldives",
+   "name": "Maldives",
+   "country": "Maldives",
+   "continent": "Asia",
+   "categories": [
+    "beaches",
+    "romance",
+    "wellness"
+   ],
+   "bestSeason": "November to April",
+   "bestMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "idealDuration": "4–6 days",
+   "startingPrice": 215000,
+   "tagline": "Overwater villas on a turquoise atoll",
+   "description": "Twenty-six atolls scattered across the Indian Ocean, each ringed by reef. Snorkel straight from your villa deck, take a seaplane over the lagoons and end the day with dinner on a sandbank.",
+   "highlights": [
+    "Overwater villa stay",
+    "House-reef snorkelling",
+    "Seaplane transfer",
+    "Sandbank dinner"
+   ],
+   "images": [
+    "1514282401047-d79a71a590e8",
+    "1573843981267-be1999ff37cd",
+    "1544551763-46a013bb70d5"
+   ],
+   "coordinates": {
+    "lat": 3.2028,
+    "lng": 73.2207
+   },
+   "language": "Dhivehi",
+   "currency": "Rufiyaa",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d06",
+   "slug": "paris",
+   "name": "Paris",
+   "country": "France",
+   "continent": "Europe",
+   "categories": [
+    "heritage",
+    "romance"
+   ],
+   "bestSeason": "April to June, September to October",
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "idealDuration": "4–5 days",
+   "startingPrice": 138000,
+   "tagline": "Boulevards, bridges and late lunches",
+   "description": "Paris rewards the unhurried: a morning at the Musée d’Orsay, a long lunch in the Marais, an evening walk along the Seine as the bridges light up one by one.",
+   "highlights": [
+    "Musée d’Orsay",
+    "Seine at dusk",
+    "Le Marais food walk",
+    "Day trip to Giverny"
+   ],
+   "images": [
+    "1502602898657-3e91760cbb34",
+    "1499856871958-5b9627545d1a",
+    "1570939274717-7eda259b50ed"
+   ],
+   "coordinates": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "language": "French",
+   "currency": "Euro",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d07",
+   "slug": "iceland",
+   "name": "South Iceland",
+   "country": "Iceland",
+   "continent": "Europe",
+   "categories": [
+    "adventure",
+    "mountains"
+   ],
+   "bestSeason": "June to August for midnight sun, September to March for auroras",
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    2,
+    3
+   ],
+   "idealDuration": "6–8 days",
+   "startingPrice": 224000,
+   "tagline": "Waterfalls, glaciers and the northern lights",
+   "description": "The Ring Road’s southern arc packs in moss-covered canyons, black-sand beaches and glacier lagoons where icebergs drift out to sea. In winter, clear nights bring the aurora.",
+   "highlights": [
+    "Seljalandsfoss walk-behind falls",
+    "Fjaðrárgljúfur canyon",
+    "Glacier lagoon",
+    "Aurora hunting"
+   ],
+   "images": [
+    "1476610182048-b716b8518aae",
+    "1504893524553-b855bce32c67",
+    "1531366936337-7c912a4589a7"
+   ],
+   "coordinates": {
+    "lat": 63.6156,
+    "lng": -19.9886
+   },
+   "language": "Icelandic",
+   "currency": "Króna",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d08",
+   "slug": "jaipur",
+   "name": "Jaipur",
+   "country": "India",
+   "continent": "Asia",
+   "categories": [
+    "heritage"
+   ],
+   "bestSeason": "October to March",
+   "bestMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "idealDuration": "3–4 days",
+   "startingPrice": 42000,
+   "tagline": "The pink city of palaces and bazaars",
+   "description": "Rajasthan’s capital is a city of honeycombed façades, hilltop forts and bazaars stacked with block prints and silver. Pair it with the stepwells and desert towns beyond.",
+   "highlights": [
+    "Hawa Mahal at sunrise",
+    "Amber Fort",
+    "Chand Baori stepwell",
+    "Johari Bazaar"
+   ],
+   "images": [
+    "1477587458883-47145ed94245",
+    "1599661046289-e31897846e41"
+   ],
+   "coordinates": {
+    "lat": 26.9124,
+    "lng": 75.7873
+   },
+   "language": "Hindi, Rajasthani",
+   "currency": "Indian rupee",
+   "featured": true,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d09",
+   "slug": "kerala-backwaters",
+   "name": "Kerala Backwaters",
+   "country": "India",
+   "continent": "Asia",
+   "categories": [
+    "wellness",
+    "beaches"
+   ],
+   "bestSeason": "September to March",
+   "bestMonths": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "idealDuration": "4–5 days",
+   "startingPrice": 38000,
+   "tagline": "Palm-lined canals at the pace of a houseboat",
+   "description": "A web of lagoons and canals runs behind Kerala’s coast. Spend a night aboard a kettuvallam houseboat, then slow down further with Ayurvedic treatments and the spice hills of Thekkady.",
+   "highlights": [
+    "Overnight houseboat",
+    "Ayurveda retreat",
+    "Kumarakom bird sanctuary",
+    "Fort Kochi heritage walk"
+   ],
+   "images": [
+    "1602216056096-3b40cc0c9944",
+    "1593693397690-362cb9666fc2"
+   ],
+   "coordinates": {
+    "lat": 9.4981,
+    "lng": 76.3388
+   },
+   "language": "Malayalam",
+   "currency": "Indian rupee",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d10",
+   "slug": "ladakh",
+   "name": "Ladakh",
+   "country": "India",
+   "continent": "Asia",
+   "categories": [
+    "mountains",
+    "adventure"
+   ],
+   "bestSeason": "June to September",
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "idealDuration": "7–9 days",
+   "startingPrice": 64000,
+   "tagline": "High passes, monasteries and night skies",
+   "description": "A high-altitude desert between the Himalaya and Karakoram. Monasteries cling to ridgelines above Leh, and the road to Pangong Tso crosses passes over 5,000 metres.",
+   "highlights": [
+    "Pangong Tso",
+    "Thiksey Monastery",
+    "Nubra Valley dunes",
+    "Stargazing at Hanle"
+   ],
+   "images": [
+    "1626621341517-bbf3d9990a23",
+    "1519681393784-d120267933ba"
+   ],
+   "coordinates": {
+    "lat": 34.1526,
+    "lng": 77.5771
+   },
+   "language": "Ladakhi, Hindi",
+   "currency": "Indian rupee",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d11",
+   "slug": "marrakech",
+   "name": "Marrakech",
+   "country": "Morocco",
+   "continent": "Africa",
+   "categories": [
+    "heritage",
+    "adventure"
+   ],
+   "bestSeason": "March to May, September to November",
+   "bestMonths": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "idealDuration": "4–5 days",
+   "startingPrice": 112000,
+   "tagline": "Riads, souks and the Atlas on the horizon",
+   "description": "Behind the ochre walls of the medina, quiet riads open onto tiled courtyards. Lose an afternoon in the souks, then drive out to the Atlas Mountains and Agafay desert.",
+   "highlights": [
+    "Jemaa el-Fna at dusk",
+    "Riad stay in the medina",
+    "Atlas Mountains day trip",
+    "Agafay desert camp"
+   ],
+   "images": [
+    "1597212618440-806262de4f6b",
+    "1539020140153-e479b8c22e70"
+   ],
+   "coordinates": {
+    "lat": 31.6295,
+    "lng": -7.9811
+   },
+   "language": "Arabic, Berber, French",
+   "currency": "Dirham",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d12",
+   "slug": "cappadocia",
+   "name": "Cappadocia",
+   "country": "Türkiye",
+   "continent": "Asia",
+   "categories": [
+    "adventure",
+    "romance",
+    "heritage"
+   ],
+   "bestSeason": "April to June, September to October",
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "idealDuration": "3–4 days",
+   "startingPrice": 98000,
+   "tagline": "Balloons over fairy chimneys at first light",
+   "description": "Wind and time carved this Anatolian plateau into cones and valleys. Sleep in a cave hotel, rise before dawn for a balloon flight and explore cities dug eight levels underground.",
+   "highlights": [
+    "Sunrise balloon flight",
+    "Cave hotel stay",
+    "Derinkuyu underground city",
+    "Rose Valley hike"
+   ],
+   "images": [
+    "1641128324972-af3212f0f6bd",
+    "1530789253388-582c481c54b0"
+   ],
+   "coordinates": {
+    "lat": 38.6431,
+    "lng": 34.8289
+   },
+   "language": "Turkish",
+   "currency": "Lira",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d13",
+   "slug": "dolomites",
+   "name": "Dolomites",
+   "country": "Italy",
+   "continent": "Europe",
+   "categories": [
+    "mountains",
+    "adventure"
+   ],
+   "bestSeason": "June to September",
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "idealDuration": "5–6 days",
+   "startingPrice": 176000,
+   "tagline": "Pale peaks above emerald lakes",
+   "description": "Jagged limestone towers glow pink at sunset above alpine meadows and lakes like Lago di Braies. Hike between mountain huts by day and eat South Tyrolean cooking by night.",
+   "highlights": [
+    "Lago di Braies",
+    "Tre Cime loop",
+    "Seceda ridgeline",
+    "Hut-to-hut hiking"
+   ],
+   "images": [
+    "1501785888041-af3ef285b470",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "coordinates": {
+    "lat": 46.6942,
+    "lng": 12.0852
+   },
+   "language": "Italian, German, Ladin",
+   "currency": "Euro",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+   "_id": "d14",
+   "slug": "venice",
+   "name": "Venice",
+   "country": "Italy",
+   "continent": "Europe",
+   "categories": [
+    "heritage",
+    "romance"
+   ],
+   "bestSeason": "April to June, September to October",
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "idealDuration": "2–3 days",
+   "startingPrice": 126000,
+   "tagline": "A city built on water and reflection",
+   "description": "Step off the vaporetto and the cars disappear. Wander the sestieri without a map, find bacari for cicchetti and take the lagoon boats out to Burano and Murano.",
+   "highlights": [
+    "Rialto at dawn",
+    "Burano & Murano",
+    "Cicchetti crawl",
+    "Gondola on quiet canals"
+   ],
+   "images": [
+    "1523906834658-6e24ef2386f9"
+   ],
+   "coordinates": {
+    "lat": 45.4408,
+    "lng": 12.3155
+   },
+   "language": "Italian",
+   "currency": "Euro",
+   "featured": false,
+   "isActive": true,
+   "createdAt": "2026-01-10T00:00:00.000Z"
+  }
+ ],
+ "packages": [
+  {
+   "_id": "k01",
+   "slug": "santorini-caldera-escape",
+   "title": "Caldera Escape",
+   "destinationSlug": "santorini",
+   "partnerId": "p01",
+   "category": "romance",
+   "durationDays": 5,
+   "pricePerPerson": 164000,
+   "maxGroupSize": 12,
+   "summary": "Four nights in a cave suite on the caldera rim with a private catamaran day and a winery evening.",
+   "inclusions": [
+    "4 nights in a caldera-view cave suite",
+    "Daily breakfast",
+    "Private catamaran cruise with lunch",
+    "Winery tour and tasting",
+    "Airport and port transfers"
+   ],
+   "exclusions": [
+    "International flights",
+    "Visa fees",
+    "Lunches and dinners not listed",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive in Oia",
+     "description": "Transfer to your cave suite. Evening walk to the castle ruins for sunset."
+    },
+    {
+     "day": 2,
+     "title": "Catamaran day",
+     "description": "Sail the caldera, swim at the hot springs and the Red Beach, lunch on board."
+    },
+    {
+     "day": 3,
+     "title": "Akrotiri and Pyrgos",
+     "description": "Guided visit to the Bronze Age site, afternoon in the hilltop village of Pyrgos."
+    },
+    {
+     "day": 4,
+     "title": "Vines and villages",
+     "description": "Morning free. Late afternoon winery visit with a tasting of Assyrtiko and Vinsanto."
+    },
+    {
+     "day": 5,
+     "title": "Departure",
+     "description": "Breakfast and transfer to the airport or port."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k01-past",
+     "startDate": "2026-09-20",
+     "seatsTotal": 12,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k01-a",
+     "startDate": "2027-04-18",
+     "seatsTotal": 12,
+     "seatsBooked": 7,
+     "isOpen": true
+    },
+    {
+     "id": "k01-b",
+     "startDate": "2027-05-16",
+     "seatsTotal": 12,
+     "seatsBooked": 2,
+     "isOpen": true
+    },
+    {
+     "id": "k01-c",
+     "startDate": "2027-09-12",
+     "seatsTotal": 12,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 30 days before departure. 50% refund between 30 and 14 days. No refund within 14 days.",
+   "images": [
+    "1570077188670-e3a8d69ac5ff",
+    "1613395877344-13d4a8e0d49e",
+    "1533105079780-92b9be482077"
+   ],
+   "featured": true,
+   "partner": "p01",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 30,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 14,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k02",
+   "slug": "kyoto-autumn-temples",
+   "title": "Kyoto in Maple Season",
+   "destinationSlug": "kyoto",
+   "partnerId": "p02",
+   "category": "heritage",
+   "durationDays": 6,
+   "pricePerPerson": 198000,
+   "maxGroupSize": 10,
+   "summary": "Five nights in a machiya townhouse timed for the autumn colours, with a private tea ceremony and Nara day trip.",
+   "inclusions": [
+    "5 nights in a restored machiya",
+    "Daily breakfast",
+    "Private tea ceremony",
+    "Guided Higashiyama walk",
+    "Nara day trip with rail passes"
+   ],
+   "exclusions": [
+    "International flights",
+    "Visa fees",
+    "Most meals",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrival",
+     "description": "Train from Kansai Airport. Settle into your machiya in Gion."
+    },
+    {
+     "day": 2,
+     "title": "Higashiyama on foot",
+     "description": "Early walk through Sannenzaka to Kiyomizu-dera before the crowds."
+    },
+    {
+     "day": 3,
+     "title": "Arashiyama",
+     "description": "Bamboo grove, Tenryu-ji garden and a river boat under the maples."
+    },
+    {
+     "day": 4,
+     "title": "Nara",
+     "description": "Day trip to Todai-ji and the deer park."
+    },
+    {
+     "day": 5,
+     "title": "Tea and Fushimi Inari",
+     "description": "Private tea ceremony, then the torii gates at golden hour."
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Transfer to Kyoto Station."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k02-past",
+     "startDate": "2026-10-25",
+     "seatsTotal": 10,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k02-a",
+     "startDate": "2027-03-28",
+     "seatsTotal": 10,
+     "seatsBooked": 4,
+     "isOpen": true
+    },
+    {
+     "id": "k02-b",
+     "startDate": "2027-11-14",
+     "seatsTotal": 10,
+     "seatsBooked": 9,
+     "isOpen": true
+    },
+    {
+     "id": "k02-c",
+     "startDate": "2027-11-28",
+     "seatsTotal": 10,
+     "seatsBooked": 1,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 45 days before departure. 50% refund between 45 and 21 days. No refund within 21 days.",
+   "images": [
+    "1493976040374-85c8e12f0c0e",
+    "1528360983277-13d401cdc186"
+   ],
+   "featured": true,
+   "partner": "p02",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 45,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 21,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k03",
+   "slug": "swiss-alpine-rail",
+   "title": "Alpine Valleys by Rail",
+   "destinationSlug": "lauterbrunnen",
+   "partnerId": "p01",
+   "category": "mountains",
+   "durationDays": 6,
+   "pricePerPerson": 212000,
+   "maxGroupSize": 14,
+   "summary": "Scenic trains, car-free villages and a day on the Jungfraujoch, based in the Lauterbrunnen valley.",
+   "inclusions": [
+    "5 nights in a chalet hotel",
+    "Daily breakfast and 3 dinners",
+    "Swiss Travel Pass (6 days)",
+    "Jungfraujoch excursion",
+    "Guided Mürren hike"
+   ],
+   "exclusions": [
+    "International flights",
+    "Visa fees",
+    "Lunches",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Zurich to Lauterbrunnen",
+     "description": "Panoramic rail via Lucerne and the Brünig Pass."
+    },
+    {
+     "day": 2,
+     "title": "Mürren and the cliff path",
+     "description": "Cable car up, guided walk along the valley rim."
+    },
+    {
+     "day": 3,
+     "title": "Jungfraujoch",
+     "description": "Cog railway to 3,454 m, glacier views and the Ice Palace."
+    },
+    {
+     "day": 4,
+     "title": "Lakes Thun and Brienz",
+     "description": "Paddle steamer between lakeside villages."
+    },
+    {
+     "day": 5,
+     "title": "Free day",
+     "description": "Paragliding, Trümmelbach Falls or rest."
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Rail back to Zurich Airport."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k03-past",
+     "startDate": "2026-08-16",
+     "seatsTotal": 14,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k03-a",
+     "startDate": "2027-06-20",
+     "seatsTotal": 14,
+     "seatsBooked": 6,
+     "isOpen": true
+    },
+    {
+     "id": "k03-b",
+     "startDate": "2027-07-25",
+     "seatsTotal": 14,
+     "seatsBooked": 14,
+     "isOpen": true
+    },
+    {
+     "id": "k03-c",
+     "startDate": "2027-08-22",
+     "seatsTotal": 14,
+     "seatsBooked": 3,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 30 days before departure. 50% refund between 30 and 14 days. No refund within 14 days.",
+   "images": [
+    "1530122037265-a5f1f91d3b99",
+    "1506905925346-21bda4d32df4",
+    "1464822759023-fed622ff2c3b"
+   ],
+   "featured": true,
+   "partner": "p01",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 30,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 14,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k04",
+   "slug": "bali-ubud-and-coast",
+   "title": "Ubud & the Southern Coast",
+   "destinationSlug": "bali",
+   "partnerId": "p04",
+   "category": "wellness",
+   "durationDays": 7,
+   "pricePerPerson": 89000,
+   "maxGroupSize": 16,
+   "summary": "Four nights among Ubud’s rice terraces with daily yoga, then two on the cliffs of Uluwatu.",
+   "inclusions": [
+    "6 nights in boutique villas",
+    "Daily breakfast",
+    "Daily yoga sessions",
+    "Balinese cooking class",
+    "Private driver for transfers"
+   ],
+   "exclusions": [
+    "International flights",
+    "Visa on arrival",
+    "Spa treatments",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive in Ubud",
+     "description": "Transfer to a jungle villa above the Ayung river."
+    },
+    {
+     "day": 2,
+     "title": "Rice terraces",
+     "description": "Sunrise walk at Tegallalang, afternoon at leisure."
+    },
+    {
+     "day": 3,
+     "title": "Temples of the north",
+     "description": "Ulun Danu Beratan and the Jatiluwih terraces."
+    },
+    {
+     "day": 4,
+     "title": "Cook like a local",
+     "description": "Market visit and Balinese cooking class."
+    },
+    {
+     "day": 5,
+     "title": "To Uluwatu",
+     "description": "Transfer south; Kecak dance at the cliff temple."
+    },
+    {
+     "day": 6,
+     "title": "Beach day",
+     "description": "Padang Padang or Bingin beach."
+    },
+    {
+     "day": 7,
+     "title": "Departure",
+     "description": "Airport transfer."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k04-past",
+     "startDate": "2026-09-06",
+     "seatsTotal": 16,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k04-a",
+     "startDate": "2027-05-09",
+     "seatsTotal": 16,
+     "seatsBooked": 5,
+     "isOpen": true
+    },
+    {
+     "id": "k04-b",
+     "startDate": "2027-07-11",
+     "seatsTotal": 16,
+     "seatsBooked": 11,
+     "isOpen": true
+    },
+    {
+     "id": "k04-c",
+     "startDate": "2027-09-05",
+     "seatsTotal": 16,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 21 days before departure. 50% refund between 21 and 7 days. No refund within 7 days.",
+   "images": [
+    "1537996194471-e657df975ab4",
+    "1555400038-63f5ba517a47",
+    "1540541338287-41700207dee6"
+   ],
+   "featured": true,
+   "partner": "p04",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 21,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 7,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k05",
+   "slug": "maldives-overwater",
+   "title": "Overwater Atoll Retreat",
+   "destinationSlug": "maldives",
+   "partnerId": "p04",
+   "category": "beaches",
+   "durationDays": 5,
+   "pricePerPerson": 238000,
+   "maxGroupSize": 8,
+   "summary": "Four nights in an overwater villa with seaplane transfers, a guided reef snorkel and a sandbank dinner.",
+   "inclusions": [
+    "4 nights in an overwater villa",
+    "Half board",
+    "Return seaplane transfers",
+    "Guided reef snorkel",
+    "Private sandbank dinner"
+   ],
+   "exclusions": [
+    "International flights",
+    "Drinks",
+    "Scuba diving",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Seaplane to the atoll",
+     "description": "Check in to your villa; first swim off the deck."
+    },
+    {
+     "day": 2,
+     "title": "House reef",
+     "description": "Guided snorkel with turtles and reef sharks."
+    },
+    {
+     "day": 3,
+     "title": "Lagoon day",
+     "description": "Kayak, paddleboard or spa."
+    },
+    {
+     "day": 4,
+     "title": "Sandbank dinner",
+     "description": "Private dinner on a sandbank at sunset."
+    },
+    {
+     "day": 5,
+     "title": "Departure",
+     "description": "Seaplane back to Malé."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k05-past",
+     "startDate": "2026-11-08",
+     "seatsTotal": 8,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k05-a",
+     "startDate": "2027-01-24",
+     "seatsTotal": 8,
+     "seatsBooked": 3,
+     "isOpen": true
+    },
+    {
+     "id": "k05-b",
+     "startDate": "2027-02-21",
+     "seatsTotal": 8,
+     "seatsBooked": 7,
+     "isOpen": true
+    },
+    {
+     "id": "k05-c",
+     "startDate": "2027-12-12",
+     "seatsTotal": 8,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 45 days before departure. 25% refund between 45 and 21 days. No refund within 21 days.",
+   "images": [
+    "1514282401047-d79a71a590e8",
+    "1573843981267-be1999ff37cd",
+    "1544551763-46a013bb70d5"
+   ],
+   "featured": true,
+   "partner": "p04",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 45,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 21,
+     "refundPercent": 25
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k06",
+   "slug": "royal-rajasthan",
+   "title": "Royal Rajasthan Circuit",
+   "destinationSlug": "jaipur",
+   "partnerId": "p03",
+   "category": "heritage",
+   "durationDays": 6,
+   "pricePerPerson": 58000,
+   "maxGroupSize": 16,
+   "summary": "Jaipur’s forts and bazaars with a heritage-haveli stay, the Chand Baori stepwell and a day at the Taj Mahal.",
+   "inclusions": [
+    "5 nights in heritage havelis",
+    "Daily breakfast and dinner",
+    "Private car with driver",
+    "Licensed local guides",
+    "Monument entry fees"
+   ],
+   "exclusions": [
+    "Flights to Jaipur",
+    "Lunches",
+    "Camera fees",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive in Jaipur",
+     "description": "Check in to a haveli in the old city."
+    },
+    {
+     "day": 2,
+     "title": "Amber Fort and City Palace",
+     "description": "Morning at Amber, afternoon at the City Palace and Jantar Mantar."
+    },
+    {
+     "day": 3,
+     "title": "Bazaars",
+     "description": "Hawa Mahal at sunrise, block-printing workshop, Johari Bazaar."
+    },
+    {
+     "day": 4,
+     "title": "Abhaneri",
+     "description": "Chand Baori stepwell en route to Agra."
+    },
+    {
+     "day": 5,
+     "title": "Taj Mahal",
+     "description": "Sunrise at the Taj, Agra Fort in the afternoon."
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Drive to Delhi."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k06-past",
+     "startDate": "2026-10-18",
+     "seatsTotal": 16,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k06-a",
+     "startDate": "2027-01-10",
+     "seatsTotal": 16,
+     "seatsBooked": 9,
+     "isOpen": true
+    },
+    {
+     "id": "k06-b",
+     "startDate": "2027-02-14",
+     "seatsTotal": 16,
+     "seatsBooked": 4,
+     "isOpen": true
+    },
+    {
+     "id": "k06-c",
+     "startDate": "2027-10-17",
+     "seatsTotal": 16,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 14 days before departure. 50% refund between 14 and 7 days. No refund within 7 days.",
+   "images": [
+    "1477587458883-47145ed94245",
+    "1599661046289-e31897846e41",
+    "1548013146-72479768bada"
+   ],
+   "featured": true,
+   "partner": "p03",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 14,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 7,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k07",
+   "slug": "kerala-houseboat-ayurveda",
+   "title": "Backwaters & Ayurveda",
+   "destinationSlug": "kerala-backwaters",
+   "partnerId": "p04",
+   "category": "wellness",
+   "durationDays": 5,
+   "pricePerPerson": 46000,
+   "maxGroupSize": 10,
+   "summary": "An overnight houseboat through Alleppey’s canals followed by three days at an Ayurveda retreat.",
+   "inclusions": [
+    "1 night on a private houseboat",
+    "3 nights at an Ayurveda retreat",
+    "All meals",
+    "Two treatments per day",
+    "Kochi heritage walk"
+   ],
+   "exclusions": [
+    "Flights to Kochi",
+    "Additional treatments",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Fort Kochi",
+     "description": "Arrive, heritage walk and Chinese fishing nets at sunset."
+    },
+    {
+     "day": 2,
+     "title": "Houseboat",
+     "description": "Board in Alleppey and drift through the canals overnight."
+    },
+    {
+     "day": 3,
+     "title": "Retreat",
+     "description": "Consultation with the resident physician."
+    },
+    {
+     "day": 4,
+     "title": "Treatments",
+     "description": "Abhyanga massage, yoga and rest."
+    },
+    {
+     "day": 5,
+     "title": "Departure",
+     "description": "Transfer to Kochi airport."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k07-past",
+     "startDate": "2026-10-04",
+     "seatsTotal": 10,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k07-a",
+     "startDate": "2027-01-17",
+     "seatsTotal": 10,
+     "seatsBooked": 2,
+     "isOpen": true
+    },
+    {
+     "id": "k07-b",
+     "startDate": "2027-03-07",
+     "seatsTotal": 10,
+     "seatsBooked": 6,
+     "isOpen": true
+    },
+    {
+     "id": "k07-c",
+     "startDate": "2027-10-03",
+     "seatsTotal": 10,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 14 days before departure. 50% refund between 14 and 7 days. No refund within 7 days.",
+   "images": [
+    "1602216056096-3b40cc0c9944",
+    "1593693397690-362cb9666fc2"
+   ],
+   "featured": false,
+   "partner": "p04",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 14,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 7,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k08",
+   "slug": "ladakh-high-passes",
+   "title": "Ladakh High Passes",
+   "destinationSlug": "ladakh",
+   "partnerId": "p02",
+   "category": "adventure",
+   "durationDays": 8,
+   "pricePerPerson": 72000,
+   "maxGroupSize": 12,
+   "summary": "A road journey from Leh over Khardung La to Nubra and Pangong Tso, with time to acclimatise.",
+   "inclusions": [
+    "7 nights in hotels and camps",
+    "All meals",
+    "SUV with experienced driver",
+    "Inner line permits",
+    "Oxygen support"
+   ],
+   "exclusions": [
+    "Flights to Leh",
+    "Personal expenses",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive in Leh",
+     "description": "Rest day to acclimatise."
+    },
+    {
+     "day": 2,
+     "title": "Leh monasteries",
+     "description": "Shanti Stupa, Thiksey and Hemis."
+    },
+    {
+     "day": 3,
+     "title": "Khardung La to Nubra",
+     "description": "Cross the pass; camp at Hunder dunes."
+    },
+    {
+     "day": 4,
+     "title": "Nubra Valley",
+     "description": "Diskit Monastery and Turtuk village."
+    },
+    {
+     "day": 5,
+     "title": "To Pangong Tso",
+     "description": "Shyok route to the lake; lakeside camp."
+    },
+    {
+     "day": 6,
+     "title": "Pangong",
+     "description": "Sunrise on the lake, drive to Leh via Chang La."
+    },
+    {
+     "day": 7,
+     "title": "Free day in Leh",
+     "description": "Markets and cafés."
+    },
+    {
+     "day": 8,
+     "title": "Departure",
+     "description": "Airport transfer."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k08-past",
+     "startDate": "2026-08-30",
+     "seatsTotal": 12,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k08-a",
+     "startDate": "2027-06-13",
+     "seatsTotal": 12,
+     "seatsBooked": 8,
+     "isOpen": true
+    },
+    {
+     "id": "k08-b",
+     "startDate": "2027-07-18",
+     "seatsTotal": 12,
+     "seatsBooked": 3,
+     "isOpen": true
+    },
+    {
+     "id": "k08-c",
+     "startDate": "2027-08-29",
+     "seatsTotal": 12,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 21 days before departure. 50% refund between 21 and 10 days. No refund within 10 days.",
+   "images": [
+    "1626621341517-bbf3d9990a23",
+    "1519681393784-d120267933ba"
+   ],
+   "featured": false,
+   "partner": "p02",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 21,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 10,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k09",
+   "slug": "cappadocia-balloons",
+   "title": "Cappadocia at First Light",
+   "destinationSlug": "cappadocia",
+   "partnerId": "p01",
+   "category": "adventure",
+   "durationDays": 4,
+   "pricePerPerson": 104000,
+   "maxGroupSize": 12,
+   "summary": "Three nights in a cave hotel with a sunrise balloon flight and a guided valley hike.",
+   "inclusions": [
+    "3 nights in a cave hotel",
+    "Daily breakfast",
+    "Sunrise balloon flight",
+    "Guided Rose Valley hike",
+    "Underground city visit"
+   ],
+   "exclusions": [
+    "Flights to Kayseri",
+    "Lunches and dinners",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive in Göreme",
+     "description": "Check in; sunset at Lovers’ Hill."
+    },
+    {
+     "day": 2,
+     "title": "Balloon flight",
+     "description": "Pre-dawn pickup and flight; afternoon at the open-air museum."
+    },
+    {
+     "day": 3,
+     "title": "Valleys and underground",
+     "description": "Rose Valley hike and Derinkuyu."
+    },
+    {
+     "day": 4,
+     "title": "Departure",
+     "description": "Airport transfer."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k09-past",
+     "startDate": "2026-10-11",
+     "seatsTotal": 12,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k09-a",
+     "startDate": "2027-04-25",
+     "seatsTotal": 12,
+     "seatsBooked": 5,
+     "isOpen": true
+    },
+    {
+     "id": "k09-b",
+     "startDate": "2027-05-30",
+     "seatsTotal": 12,
+     "seatsBooked": 12,
+     "isOpen": true
+    },
+    {
+     "id": "k09-c",
+     "startDate": "2027-09-26",
+     "seatsTotal": 12,
+     "seatsBooked": 2,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 21 days before departure. 50% refund between 21 and 7 days. No refund within 7 days.",
+   "images": [
+    "1641128324972-af3212f0f6bd",
+    "1530789253388-582c481c54b0"
+   ],
+   "featured": false,
+   "partner": "p01",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 21,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 7,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k10",
+   "slug": "dolomites-hut-to-hut",
+   "title": "Dolomites Hut to Hut",
+   "destinationSlug": "dolomites",
+   "partnerId": "p02",
+   "category": "mountains",
+   "durationDays": 6,
+   "pricePerPerson": 186000,
+   "maxGroupSize": 10,
+   "summary": "A guided trek between mountain refuges, from Lago di Braies to the Tre Cime.",
+   "inclusions": [
+    "5 nights in rifugi and a lakeside hotel",
+    "Half board",
+    "Certified mountain guide",
+    "Luggage transfer",
+    "Lift passes"
+   ],
+   "exclusions": [
+    "Flights to Venice",
+    "Lunches",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Lago di Braies",
+     "description": "Transfer from Venice; lakeside evening."
+    },
+    {
+     "day": 2,
+     "title": "To Rifugio Biella",
+     "description": "Climb above the lake to the first refuge."
+    },
+    {
+     "day": 3,
+     "title": "Fanes plateau",
+     "description": "High meadows and limestone towers."
+    },
+    {
+     "day": 4,
+     "title": "Tre Cime",
+     "description": "Loop around the three peaks."
+    },
+    {
+     "day": 5,
+     "title": "Cortina",
+     "description": "Descend to Cortina d’Ampezzo."
+    },
+    {
+     "day": 6,
+     "title": "Departure",
+     "description": "Transfer to Venice."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k10-past",
+     "startDate": "2026-09-13",
+     "seatsTotal": 10,
+     "seatsBooked": 6,
+     "isOpen": false
+    },
+    {
+     "id": "k10-a",
+     "startDate": "2027-06-27",
+     "seatsTotal": 10,
+     "seatsBooked": 3,
+     "isOpen": true
+    },
+    {
+     "id": "k10-b",
+     "startDate": "2027-07-25",
+     "seatsTotal": 10,
+     "seatsBooked": 6,
+     "isOpen": true
+    },
+    {
+     "id": "k10-c",
+     "startDate": "2027-09-05",
+     "seatsTotal": 10,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 30 days before departure. 50% refund between 30 and 14 days. No refund within 14 days.",
+   "images": [
+    "1501785888041-af3ef285b470",
+    "1476514525535-07fb3b4ae5f1"
+   ],
+   "featured": false,
+   "partner": "p02",
+   "status": "published",
+   "cancellationTiers": [
+    {
+     "daysBefore": 30,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 14,
+     "refundPercent": 50
+    }
+   ],
+   "createdAt": "2026-02-01T00:00:00.000Z"
+  },
+  {
+   "_id": "k11",
+   "slug": "venice-lagoon-weekend",
+   "title": "Venice & the Lagoon Islands",
+   "destinationSlug": "venice",
+   "partnerId": "p01",
+   "partner": "p01",
+   "category": "heritage",
+   "durationDays": 4,
+   "pricePerPerson": 132000,
+   "maxGroupSize": 10,
+   "summary": "Three nights in a canal-side palazzo with a private boat day to Murano, Burano and Torcello.",
+   "inclusions": [
+    "3 nights in a canal-side palazzo",
+    "Daily breakfast",
+    "Private lagoon boat day",
+    "Cicchetti walking tour"
+   ],
+   "exclusions": [
+    "International flights",
+    "Most meals",
+    "Travel insurance"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive by water taxi",
+     "description": "Check in near the Rialto; evening cicchetti walk."
+    },
+    {
+     "day": 2,
+     "title": "Lagoon islands",
+     "description": "Private boat to Murano glassworks, Burano and Torcello."
+    },
+    {
+     "day": 3,
+     "title": "Quiet Venice",
+     "description": "Cannaregio and Castello on foot, gondola at dusk."
+    },
+    {
+     "day": 4,
+     "title": "Departure",
+     "description": "Water taxi to the airport."
+    }
+   ],
+   "departures": [
+    {
+     "id": "k11-a",
+     "startDate": "2027-05-06",
+     "seatsTotal": 10,
+     "seatsBooked": 0,
+     "isOpen": true
+    }
+   ],
+   "cancellationPolicy": "Full refund up to 30 days before departure. 50% refund between 30 and 14 days. No refund within 14 days.",
+   "cancellationTiers": [
+    {
+     "daysBefore": 30,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 14,
+     "refundPercent": 50
+    }
+   ],
+   "images": [
+    "1523906834658-6e24ef2386f9"
+   ],
+   "featured": false,
+   "status": "pending_review",
+   "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+   "_id": "k12",
+   "slug": "goa-hinterland-draft",
+   "title": "Goa Hinterland Trails",
+   "destinationSlug": "kerala-backwaters",
+   "partnerId": "p05",
+   "partner": "p05",
+   "category": "wellness",
+   "durationDays": 4,
+   "pricePerPerson": 36000,
+   "maxGroupSize": 12,
+   "summary": "Spice farms, waterfalls and quiet beaches away from the crowds.",
+   "inclusions": [
+    "3 nights in a heritage home",
+    "Breakfast"
+   ],
+   "exclusions": [
+    "Flights"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Day 1",
+     "description": "To be finalised."
+    },
+    {
+     "day": 2,
+     "title": "Day 2",
+     "description": "To be finalised."
+    },
+    {
+     "day": 3,
+     "title": "Day 3",
+     "description": "To be finalised."
+    },
+    {
+     "day": 4,
+     "title": "Day 4",
+     "description": "To be finalised."
+    }
+   ],
+   "departures": [],
+   "cancellationPolicy": "Full refund up to 14 days before departure. 50% refund between 14 and 7 days. No refund within 7 days.",
+   "cancellationTiers": [
+    {
+     "daysBefore": 14,
+     "refundPercent": 100
+    },
+    {
+     "daysBefore": 7,
+     "refundPercent": 50
+    }
+   ],
+   "images": [
+    "1593693397690-362cb9666fc2"
+   ],
+   "featured": false,
+   "status": "draft",
+   "createdAt": "2026-12-01T00:00:00.000Z"
+  }
+ ],
+ "bookings": [
+  {
+   "_id": "b-101",
+   "reference": "VYR-D4FS-XQT4",
+   "traveller": "u-meera",
+   "package": "k01",
+   "partner": "p01",
+   "departureId": "k01-past",
+   "departureDate": "2026-09-20",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 164000,
+   "totalAmount": 328000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-D4FS-XQT4",
+    "paidAt": "2026-02-10T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-02-10T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-02-10T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-02-10T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-09-20T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-02-10T00:00:00.000Z"
+  },
+  {
+   "_id": "b-102",
+   "reference": "VYR-UTNS-QZZ7",
+   "traveller": "u-daniel",
+   "package": "k01",
+   "partner": "p01",
+   "departureId": "k01-past",
+   "departureDate": "2026-09-20",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 164000,
+   "totalAmount": 328000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-UTNS-QZZ7",
+    "paidAt": "2026-03-11T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-03-11T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-03-11T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-03-11T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-09-20T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-03-11T00:00:00.000Z"
+  },
+  {
+   "_id": "b-103",
+   "reference": "VYR-BKWS-HA8B",
+   "traveller": "u-meera",
+   "package": "k02",
+   "partner": "p02",
+   "departureId": "k02-past",
+   "departureDate": "2026-10-25",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 198000,
+   "totalAmount": 396000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-BKWS-HA8B",
+    "paidAt": "2026-04-12T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-04-12T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-04-12T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-04-12T00:00:00.000Z",
+     "by": "p02"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-25T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-04-12T00:00:00.000Z"
+  },
+  {
+   "_id": "b-104",
+   "reference": "VYR-SA6T-AKEE",
+   "traveller": "u-daniel",
+   "package": "k03",
+   "partner": "p01",
+   "departureId": "k03-past",
+   "departureDate": "2026-08-16",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 212000,
+   "totalAmount": 424000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-SA6T-AKEE",
+    "paidAt": "2026-05-13T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-05-13T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-05-13T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-05-13T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-08-16T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-05-13T00:00:00.000Z"
+  },
+  {
+   "_id": "b-105",
+   "reference": "VYR-92ET-3ULH",
+   "traveller": "u-meera",
+   "package": "k03",
+   "partner": "p01",
+   "departureId": "k03-past",
+   "departureDate": "2026-08-16",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 212000,
+   "totalAmount": 424000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-92ET-3ULH",
+    "paidAt": "2026-06-14T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-06-14T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-06-14T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-06-14T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-08-16T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-06-14T00:00:00.000Z"
+  },
+  {
+   "_id": "b-106",
+   "reference": "VYR-QRMT-U4TL",
+   "traveller": "u-daniel",
+   "package": "k04",
+   "partner": "p04",
+   "departureId": "k04-past",
+   "departureDate": "2026-09-06",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 89000,
+   "totalAmount": 178000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-QRMT-U4TL",
+    "paidAt": "2026-07-15T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-07-15T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-07-15T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-07-15T00:00:00.000Z",
+     "by": "p04"
+    },
+    {
+     "status": "completed",
+     "at": "2026-09-06T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-07-15T00:00:00.000Z"
+  },
+  {
+   "_id": "b-107",
+   "reference": "VYR-7HVT-MDZP",
+   "traveller": "u-meera",
+   "package": "k05",
+   "partner": "p04",
+   "departureId": "k05-past",
+   "departureDate": "2026-11-08",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 238000,
+   "totalAmount": 476000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-7HVT-MDZP",
+    "paidAt": "2026-02-16T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-02-16T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-02-16T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-02-16T00:00:00.000Z",
+     "by": "p04"
+    },
+    {
+     "status": "completed",
+     "at": "2026-11-08T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-02-16T00:00:00.000Z"
+  },
+  {
+   "_id": "b-108",
+   "reference": "VYR-N85U-EN7T",
+   "traveller": "u-daniel",
+   "package": "k06",
+   "partner": "p03",
+   "departureId": "k06-past",
+   "departureDate": "2026-10-18",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 58000,
+   "totalAmount": 116000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-N85U-EN7T",
+    "paidAt": "2026-03-17T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-03-17T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-03-17T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-03-17T00:00:00.000Z",
+     "by": "p03"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-18T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-03-17T00:00:00.000Z"
+  },
+  {
+   "_id": "b-109",
+   "reference": "VYR-5YCU-7XDW",
+   "traveller": "u-meera",
+   "package": "k06",
+   "partner": "p03",
+   "departureId": "k06-past",
+   "departureDate": "2026-10-18",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 58000,
+   "totalAmount": 116000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-5YCU-7XDW",
+    "paidAt": "2026-04-18T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-04-18T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-04-18T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-04-18T00:00:00.000Z",
+     "by": "p03"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-18T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-04-18T00:00:00.000Z"
+  },
+  {
+   "_id": "b-110",
+   "reference": "VYR-LPLU-Y7LZ",
+   "traveller": "u-daniel",
+   "package": "k08",
+   "partner": "p02",
+   "departureId": "k08-past",
+   "departureDate": "2026-08-30",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 72000,
+   "totalAmount": 144000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-LPLU-Y7LZ",
+    "paidAt": "2026-05-10T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-05-10T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-05-10T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-05-10T00:00:00.000Z",
+     "by": "p02"
+    },
+    {
+     "status": "completed",
+     "at": "2026-08-30T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-05-10T00:00:00.000Z"
+  },
+  {
+   "_id": "b-111",
+   "reference": "VYR-3FUU-RGS4",
+   "traveller": "u-traveller",
+   "package": "k09",
+   "partner": "p01",
+   "departureId": "k09-past",
+   "departureDate": "2026-10-11",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "traveller@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 104000,
+   "totalAmount": 208000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-3FUU-RGS4",
+    "paidAt": "2026-06-11T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-06-11T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "requested",
+     "at": "2026-06-11T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-06-11T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-11T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-06-11T00:00:00.000Z"
+  },
+  {
+   "_id": "b-112",
+   "reference": "VYR-J64V-JRY7",
+   "traveller": "u-meera",
+   "package": "k09",
+   "partner": "p01",
+   "departureId": "k09-past",
+   "departureDate": "2026-10-11",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 104000,
+   "totalAmount": 208000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-J64V-JRY7",
+    "paidAt": "2026-07-12T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-07-12T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-07-12T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-07-12T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-11T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-07-12T00:00:00.000Z"
+  },
+  {
+   "_id": "b-113",
+   "reference": "VYR-ZVBV-B27B",
+   "traveller": "u-meera",
+   "package": "k10",
+   "partner": "p02",
+   "departureId": "k10-past",
+   "departureDate": "2026-09-13",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 186000,
+   "totalAmount": 372000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-ZVBV-B27B",
+    "paidAt": "2026-02-13T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-02-13T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-02-13T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-02-13T00:00:00.000Z",
+     "by": "p02"
+    },
+    {
+     "status": "completed",
+     "at": "2026-09-13T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-02-13T00:00:00.000Z"
+  },
+  {
+   "_id": "b-114",
+   "reference": "VYR-GMKV-4BDE",
+   "traveller": "u-traveller",
+   "package": "k07",
+   "partner": "p04",
+   "departureId": "k07-past",
+   "departureDate": "2026-10-04",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "traveller@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 46000,
+   "totalAmount": 92000,
+   "status": "completed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-GMKV-4BDE",
+    "paidAt": "2026-08-22T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-08-22T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "requested",
+     "at": "2026-08-22T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-08-22T00:00:00.000Z",
+     "by": "p04"
+    },
+    {
+     "status": "completed",
+     "at": "2026-10-04T00:00:00.000Z",
+     "by": "u-admin"
+    }
+   ],
+   "createdAt": "2026-08-22T00:00:00.000Z"
+  },
+  {
+   "_id": "b-115",
+   "reference": "VYR-XCTV-VKKH",
+   "traveller": "u-traveller",
+   "package": "k01",
+   "partner": "p01",
+   "departureId": "k01-a",
+   "departureDate": "2027-04-18",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "traveller@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 164000,
+   "totalAmount": 328000,
+   "status": "confirmed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-XCTV-VKKH",
+    "paidAt": "2026-11-02T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-11-02T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "requested",
+     "at": "2026-11-02T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-11-02T00:00:00.000Z",
+     "by": "p01"
+    }
+   ],
+   "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+   "_id": "b-116",
+   "reference": "VYR-E43W-NURL",
+   "traveller": "u-traveller",
+   "package": "k03",
+   "partner": "p01",
+   "departureId": "k03-a",
+   "departureDate": "2027-06-20",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "traveller@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 212000,
+   "totalAmount": 424000,
+   "status": "requested",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-E43W-NURL",
+    "paidAt": "2026-12-01T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-12-01T00:00:00.000Z",
+     "by": "u-traveller"
+    },
+    {
+     "status": "requested",
+     "at": "2026-12-01T00:00:00.000Z",
+     "by": "u-traveller"
+    }
+   ],
+   "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+   "_id": "b-117",
+   "reference": "VYR-VTAW-F5YP",
+   "traveller": "u-traveller",
+   "package": "k06",
+   "partner": "p03",
+   "departureId": "k06-b",
+   "departureDate": "2027-02-14",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Aarav Mehta",
+     "age": 29
+    },
+    {
+     "fullName": "Isha Mehta",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "traveller@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 58000,
+   "totalAmount": 116000,
+   "status": "pending_payment",
+   "payment": {
+    "status": "unpaid",
+    "method": "MOCK"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-12-04T00:00:00.000Z",
+     "by": "u-traveller"
+    }
+   ],
+   "createdAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+   "_id": "b-118",
+   "reference": "VYR-CKJW-8E6T",
+   "traveller": "u-meera",
+   "package": "k09",
+   "partner": "p01",
+   "departureId": "k09-a",
+   "departureDate": "2027-04-25",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 104000,
+   "totalAmount": 208000,
+   "status": "requested",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-CKJW-8E6T",
+    "paidAt": "2026-12-03T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-12-03T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-12-03T00:00:00.000Z",
+     "by": "u-meera"
+    }
+   ],
+   "createdAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+   "_id": "b-119",
+   "reference": "VYR-TASW-ZNCW",
+   "traveller": "u-daniel",
+   "package": "k01",
+   "partner": "p01",
+   "departureId": "k01-b",
+   "departureDate": "2027-05-16",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Daniel Okafor",
+     "age": 29
+    },
+    {
+     "fullName": "Ada Okafor",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "daniel@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 164000,
+   "totalAmount": 328000,
+   "status": "cancellation_requested",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-TASW-ZNCW",
+    "paidAt": "2026-10-15T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-10-15T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "requested",
+     "at": "2026-10-15T00:00:00.000Z",
+     "by": "u-daniel"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-10-15T00:00:00.000Z",
+     "by": "p01"
+    },
+    {
+     "status": "cancellation_requested",
+     "at": "2026-10-15T00:00:00.000Z",
+     "by": "u-daniel"
+    }
+   ],
+   "createdAt": "2026-10-15T00:00:00.000Z",
+   "cancellation": {
+    "requestedAt": "2026-12-02T00:00:00.000Z",
+    "reason": "Work commitments moved my leave dates.",
+    "refundPercent": 100
+   }
+  },
+  {
+   "_id": "b-120",
+   "reference": "VYR-A22X-SXJZ",
+   "traveller": "u-meera",
+   "package": "k02",
+   "partner": "p02",
+   "departureId": "k02-a",
+   "departureDate": "2027-03-28",
+   "travellersCount": 2,
+   "travellerDetails": [
+    {
+     "fullName": "Meera Iyer",
+     "age": 29
+    },
+    {
+     "fullName": "Arjun Iyer",
+     "age": 27
+    }
+   ],
+   "contact": {
+    "email": "meera@voyara.demo",
+    "phone": "+91 98765 43210"
+   },
+   "pricePerPerson": 198000,
+   "totalAmount": 396000,
+   "status": "confirmed",
+   "payment": {
+    "status": "paid",
+    "method": "MOCK",
+    "transactionId": "MOCK-A22X-SXJZ",
+    "paidAt": "2026-11-18T00:00:00.000Z"
+   },
+   "statusHistory": [
+    {
+     "status": "pending_payment",
+     "at": "2026-11-18T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "requested",
+     "at": "2026-11-18T00:00:00.000Z",
+     "by": "u-meera"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-11-18T00:00:00.000Z",
+     "by": "p02"
+    }
+   ],
+   "createdAt": "2026-11-18T00:00:00.000Z"
+  }
+ ],
+ "reviews": [
+  {
+   "_id": "r-1",
+   "booking": "b-101",
+   "traveller": "u-meera",
+   "package": "k01",
+   "rating": 5,
+   "title": "Worth every minute of the catamaran day",
+   "comment": "The cave suite was quiet and the sunset spot on day one was perfect. The winery evening was the surprise highlight.",
+   "status": "approved",
+   "partnerReply": "Thank you, Meera — we will pass this on to the winery team.",
+   "createdAt": "2026-11-10T00:00:00.000Z"
+  },
+  {
+   "_id": "r-2",
+   "booking": "b-102",
+   "traveller": "u-daniel",
+   "package": "k01",
+   "rating": 4,
+   "title": "Beautiful, but book dinners early",
+   "comment": "Everything included ran on time. Oia restaurants fill up fast, so reserve dinners as soon as you arrive.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-11T00:00:00.000Z"
+  },
+  {
+   "_id": "r-3",
+   "booking": "b-103",
+   "traveller": "u-meera",
+   "package": "k02",
+   "rating": 5,
+   "title": "The tea ceremony was unforgettable",
+   "comment": "Staying in the machiya made Kyoto feel like home. The early Higashiyama walk beat every crowd.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-12T00:00:00.000Z"
+  },
+  {
+   "_id": "r-4",
+   "booking": "b-104",
+   "traveller": "u-daniel",
+   "package": "k03",
+   "rating": 5,
+   "title": "Train views all the way",
+   "comment": "The travel pass made the free day easy. Mürren was the best part of the trip.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-13T00:00:00.000Z"
+  },
+  {
+   "_id": "r-5",
+   "booking": "b-105",
+   "traveller": "u-meera",
+   "package": "k03",
+   "rating": 4,
+   "title": "Great pacing",
+   "comment": "Good balance between guided days and free time. Bring layers for the Jungfraujoch.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-14T00:00:00.000Z"
+  },
+  {
+   "_id": "r-6",
+   "booking": "b-106",
+   "traveller": "u-daniel",
+   "package": "k04",
+   "rating": 4,
+   "title": "Yoga mornings, beach afternoons",
+   "comment": "Ubud villas were lovely. Uluwatu was busier than expected but the Kecak dance made up for it.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+   "_id": "r-7",
+   "booking": "b-107",
+   "traveller": "u-meera",
+   "package": "k05",
+   "rating": 5,
+   "title": "The sandbank dinner",
+   "comment": "Seaplane, reef, turtles. Exactly as described and the staff were wonderful.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+   "_id": "r-8",
+   "booking": "b-108",
+   "traveller": "u-daniel",
+   "package": "k06",
+   "rating": 5,
+   "title": "Havelis full of character",
+   "comment": "The guides in Jaipur knew every story. Sunrise at the Taj was worth the early start.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
+   "_id": "r-9",
+   "booking": "b-109",
+   "traveller": "u-meera",
+   "package": "k06",
+   "rating": 4,
+   "title": "Well organised circuit",
+   "comment": "Long drives on day four, but the stepwell stop broke it up nicely.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+   "_id": "r-10",
+   "booking": "b-110",
+   "traveller": "u-daniel",
+   "package": "k08",
+   "rating": 5,
+   "title": "Acclimatisation done right",
+   "comment": "The rest day in Leh made all the difference. Pangong at sunrise is unreal.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+   "_id": "r-11",
+   "booking": "b-111",
+   "traveller": "u-traveller",
+   "package": "k09",
+   "rating": 5,
+   "title": "Balloon flight at dawn",
+   "comment": "Pickup was on time and the cave hotel was spotless. The Rose Valley hike was a great add-on.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+   "_id": "r-12",
+   "booking": "b-112",
+   "traveller": "u-meera",
+   "package": "k09",
+   "rating": 4,
+   "title": "Magical landscapes",
+   "comment": "Balloon flight was moved by a day due to wind, but the partner handled it well.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-21T00:00:00.000Z"
+  },
+  {
+   "_id": "r-13",
+   "booking": "b-113",
+   "traveller": "u-meera",
+   "package": "k10",
+   "rating": 5,
+   "title": "Hut-to-hut is the way to see the Dolomites",
+   "comment": "Guide was patient and knowledgeable; luggage transfer made it easy.",
+   "status": "approved",
+   "partnerReply": "",
+   "createdAt": "2026-11-22T00:00:00.000Z"
+  }
+ ],
+ "trips": [
+  {
+   "_id": "t-kyoto",
+   "traveller": "u-traveller",
+   "title": "Kyoto in maple season",
+   "destination": "kyoto",
+   "startDate": "2027-11-14",
+   "endDate": "2027-11-18",
+   "travellers": 2,
+   "budget": 450000,
+   "notes": "Book the tea ceremony two weeks ahead. Pack comfortable walking shoes.",
+   "status": "planning",
+   "booking": null,
+   "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+   "_id": "t-santorini",
+   "traveller": "u-traveller",
+   "title": "Santorini anniversary",
+   "destination": "santorini",
+   "startDate": "2027-04-18",
+   "endDate": "2027-04-22",
+   "travellers": 2,
+   "budget": 400000,
+   "notes": "Caldera Escape booked with Aurelia Journeys.",
+   "status": "booked",
+   "booking": "b-115",
+   "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+   "_id": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Slow week in Kerala",
+   "destination": "kerala-backwaters",
+   "startDate": "2026-10-04",
+   "endDate": "2026-10-08",
+   "travellers": 2,
+   "budget": 120000,
+   "notes": "",
+   "status": "completed",
+   "booking": "b-114",
+   "createdAt": "2026-08-20T00:00:00.000Z"
+  }
+ ],
+ "itineraryItems": [
+  {
+   "_id": "i-t-kyoto-1-0",
+   "trip": "t-kyoto",
+   "day": 1,
+   "order": 0,
+   "title": "Arrive and check in",
+   "type": "stay",
+   "location": {
+    "name": "Gion machiya",
+    "lat": 35.0037,
+    "lng": 135.7788
+   },
+   "startTime": "15:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-1-1",
+   "trip": "t-kyoto",
+   "day": 1,
+   "order": 1,
+   "title": "Dinner on Pontocho alley",
+   "type": "food",
+   "location": {
+    "name": "Pontocho",
+    "lat": 35.0052,
+    "lng": 135.7707
+   },
+   "startTime": "19:30",
+   "durationMinutes": 120,
+   "estimatedCost": 9000,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-2-0",
+   "trip": "t-kyoto",
+   "day": 2,
+   "order": 0,
+   "title": "Kiyomizu-dera before the crowds",
+   "type": "sightseeing",
+   "location": {
+    "name": "Kiyomizu-dera",
+    "lat": 34.9949,
+    "lng": 135.785
+   },
+   "startTime": "07:00",
+   "durationMinutes": 120,
+   "estimatedCost": 800,
+   "notes": "Enter by the Niomon gate."
+  },
+  {
+   "_id": "i-t-kyoto-2-1",
+   "trip": "t-kyoto",
+   "day": 2,
+   "order": 1,
+   "title": "Sannenzaka and Ninenzaka lanes",
+   "type": "activity",
+   "location": {
+    "name": "Sannenzaka",
+    "lat": 34.9963,
+    "lng": 135.781
+   },
+   "startTime": "09:30",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-2-2",
+   "trip": "t-kyoto",
+   "day": 2,
+   "order": 2,
+   "title": "Tea ceremony",
+   "type": "activity",
+   "location": {
+    "name": "Camellia Garden",
+    "lat": 34.9979,
+    "lng": 135.7804
+   },
+   "startTime": "14:00",
+   "durationMinutes": 120,
+   "estimatedCost": 8000,
+   "notes": "Reservation confirmed for 2."
+  },
+  {
+   "_id": "i-t-kyoto-3-0",
+   "trip": "t-kyoto",
+   "day": 3,
+   "order": 0,
+   "title": "Arashiyama bamboo grove",
+   "type": "sightseeing",
+   "location": {
+    "name": "Arashiyama",
+    "lat": 35.017,
+    "lng": 135.6713
+   },
+   "startTime": "07:30",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-3-1",
+   "trip": "t-kyoto",
+   "day": 3,
+   "order": 1,
+   "title": "Tenryu-ji garden",
+   "type": "sightseeing",
+   "location": {
+    "name": "Tenryu-ji",
+    "lat": 35.0158,
+    "lng": 135.6738
+   },
+   "startTime": "10:00",
+   "durationMinutes": 120,
+   "estimatedCost": 1000,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-4-0",
+   "trip": "t-kyoto",
+   "day": 4,
+   "order": 0,
+   "title": "Day trip to Nara",
+   "type": "transport",
+   "location": {
+    "name": "Nara Park",
+    "lat": 34.685,
+    "lng": 135.843
+   },
+   "startTime": "09:00",
+   "durationMinutes": 120,
+   "estimatedCost": 3000,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kyoto-5-0",
+   "trip": "t-kyoto",
+   "day": 5,
+   "order": 0,
+   "title": "Fushimi Inari at golden hour",
+   "type": "sightseeing",
+   "location": {
+    "name": "Fushimi Inari Taisha",
+    "lat": 34.9671,
+    "lng": 135.7727
+   },
+   "startTime": "16:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-santorini-1-0",
+   "trip": "t-santorini",
+   "day": 1,
+   "order": 0,
+   "title": "Sunset at Oia castle",
+   "type": "sightseeing",
+   "location": {
+    "name": "Oia",
+    "lat": 36.4618,
+    "lng": 25.3753
+   },
+   "startTime": "19:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-santorini-2-0",
+   "trip": "t-santorini",
+   "day": 2,
+   "order": 0,
+   "title": "Catamaran cruise",
+   "type": "activity",
+   "location": {
+    "name": "Ammoudi Bay",
+    "lat": 36.4628,
+    "lng": 25.3727
+   },
+   "startTime": "10:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": "Included in package."
+  },
+  {
+   "_id": "i-t-santorini-3-0",
+   "trip": "t-santorini",
+   "day": 3,
+   "order": 0,
+   "title": "Akrotiri excavations",
+   "type": "sightseeing",
+   "location": {
+    "name": "Akrotiri",
+    "lat": 36.3517,
+    "lng": 25.4036
+   },
+   "startTime": "09:00",
+   "durationMinutes": 120,
+   "estimatedCost": 2400,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kerala-1-0",
+   "trip": "t-kerala",
+   "day": 1,
+   "order": 0,
+   "title": "Fort Kochi heritage walk",
+   "type": "sightseeing",
+   "location": {
+    "name": "Fort Kochi",
+    "lat": 9.9658,
+    "lng": 76.2421
+   },
+   "startTime": "16:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  },
+  {
+   "_id": "i-t-kerala-2-0",
+   "trip": "t-kerala",
+   "day": 2,
+   "order": 0,
+   "title": "Board the houseboat",
+   "type": "stay",
+   "location": {
+    "name": "Alleppey",
+    "lat": 9.4981,
+    "lng": 76.3388
+   },
+   "startTime": "12:00",
+   "durationMinutes": 120,
+   "estimatedCost": 0,
+   "notes": ""
+  }
+ ],
+ "expenses": [
+  {
+   "_id": "e1",
+   "trip": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Flights to Kochi",
+   "category": "transport",
+   "amount": 18400,
+   "date": "2026-09-10",
+   "notes": "",
+   "createdAt": "2026-09-10T00:00:00.000Z"
+  },
+  {
+   "_id": "e2",
+   "trip": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Backwaters & Ayurveda package",
+   "category": "stay",
+   "amount": 92000,
+   "date": "2026-08-22",
+   "notes": "",
+   "createdAt": "2026-08-22T00:00:00.000Z"
+  },
+  {
+   "_id": "e3",
+   "trip": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Seafood dinner, Fort Kochi",
+   "category": "food",
+   "amount": 3200,
+   "date": "2026-10-04",
+   "notes": "",
+   "createdAt": "2026-10-04T00:00:00.000Z"
+  },
+  {
+   "_id": "e4",
+   "trip": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Spice market",
+   "category": "shopping",
+   "amount": 4100,
+   "date": "2026-10-07",
+   "notes": "",
+   "createdAt": "2026-10-07T00:00:00.000Z"
+  },
+  {
+   "_id": "e5",
+   "trip": "t-kerala",
+   "traveller": "u-traveller",
+   "title": "Kathakali show",
+   "category": "activities",
+   "amount": 1500,
+   "date": "2026-10-05",
+   "notes": "",
+   "createdAt": "2026-10-05T00:00:00.000Z"
+  },
+  {
+   "_id": "e6",
+   "trip": "t-santorini",
+   "traveller": "u-traveller",
+   "title": "Caldera Escape package",
+   "category": "stay",
+   "amount": 328000,
+   "date": "2026-11-02",
+   "notes": "",
+   "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+   "_id": "e7",
+   "trip": "t-santorini",
+   "traveller": "u-traveller",
+   "title": "Flights to Athens (deposit)",
+   "category": "transport",
+   "amount": 42000,
+   "date": "2026-11-10",
+   "notes": "",
+   "createdAt": "2026-11-10T00:00:00.000Z"
+  }
+ ],
+ "saved": [
+  {
+   "_id": "s1",
+   "user": "u-traveller",
+   "itemType": "destination",
+   "item": "d13"
+  },
+  {
+   "_id": "s2",
+   "user": "u-traveller",
+   "itemType": "destination",
+   "item": "d10"
+  },
+  {
+   "_id": "s3",
+   "user": "u-traveller",
+   "itemType": "package",
+   "item": "k10"
+  }
+ ],
+ "notifications": [
+  {
+   "_id": "n1",
+   "recipient": "u-traveller",
+   "type": "booking_requested",
+   "title": "Booking request sent",
+   "message": "Alpine Valleys by Rail — waiting for Aurelia Journeys to confirm.",
+   "link": "/traveller/bookings",
+   "isRead": false,
+   "createdAt": "2026-12-01T04:30:00.000Z"
+  },
+  {
+   "_id": "n2",
+   "recipient": "u-traveller",
+   "type": "booking_confirmed",
+   "title": "Booking confirmed",
+   "message": "Caldera Escape on 18 Apr 2027 is confirmed.",
+   "link": "/traveller/bookings",
+   "isRead": true,
+   "createdAt": "2026-11-03T03:30:00.000Z"
+  },
+  {
+   "_id": "n3",
+   "recipient": "u-traveller",
+   "type": "system",
+   "title": "Review your Kerala trip",
+   "message": "Your Backwaters & Ayurveda trip is complete. Share how it went.",
+   "link": "/traveller/reviews",
+   "isRead": false,
+   "createdAt": "2026-10-09T06:30:00.000Z"
+  },
+  {
+   "_id": "n4",
+   "recipient": "p01",
+   "type": "booking_requested",
+   "title": "New booking request",
+   "message": "Aarav Mehta requested Alpine Valleys by Rail for 2 travellers.",
+   "link": "/partner/bookings",
+   "isRead": false,
+   "createdAt": "2026-12-01T04:30:00.000Z"
+  },
+  {
+   "_id": "n5",
+   "recipient": "p01",
+   "type": "booking_requested",
+   "title": "New booking request",
+   "message": "Meera Iyer requested Cappadocia at First Light for 2 travellers.",
+   "link": "/partner/bookings",
+   "isRead": false,
+   "createdAt": "2026-12-03T10:30:00.000Z"
+  },
+  {
+   "_id": "n6",
+   "recipient": "p01",
+   "type": "cancellation_requested",
+   "title": "Cancellation requested",
+   "message": "Daniel Okafor asked to cancel Caldera Escape (16 May 2027).",
+   "link": "/partner/bookings",
+   "isRead": false,
+   "createdAt": "2026-12-02T05:30:00.000Z"
+  },
+  {
+   "_id": "n7",
+   "recipient": "u-admin",
+   "type": "system",
+   "title": "Package awaiting review",
+   "message": "Venice & the Lagoon Islands was submitted by Aurelia Journeys.",
+   "link": "/admin/packages",
+   "isRead": false,
+   "createdAt": "2026-11-28T02:30:00.000Z"
+  },
+  {
+   "_id": "n8",
+   "recipient": "u-admin",
+   "type": "system",
+   "title": "New partner registered",
+   "message": "Monsoon Routes is waiting for verification.",
+   "link": "/admin/users",
+   "isRead": false,
+   "createdAt": "2026-11-20T02:30:00.000Z"
+  }
+ ],
+ "settings": {
+  "platformName": "Voyara",
+  "supportEmail": "hello@voyara.demo",
+  "maintenanceMode": false,
+  "allowPartnerSignups": true
+ }
+}
