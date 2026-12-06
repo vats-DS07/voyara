@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarRange, BadgeCheck, Receipt, Wallet, ArrowUpRight, Quote, Clock } from 'lucide-react'
+import { CalendarRange, BadgeCheck, Receipt, Wallet, ArrowUpRight, Quote, MapPin } from 'lucide-react'
 import SearchTicket from '../../components/home/SearchTicket'
 import DestinationCard from '../../components/cards/DestinationCard'
 import PackageCard from '../../components/cards/PackageCard'
@@ -262,7 +262,7 @@ function ArticleCard({ article: a, destinations, large }) {
       </div>
       <div>
         <p className="flex items-center gap-1.5 text-sm text-mist">
-          <Clock className="size-3.5" aria-hidden /> {a.readTime} min read · {destination?.name}
+          <MapPin className="size-3.5" aria-hidden /> Destination tip · {destination?.name}
         </p>
         <h3 className={`mt-2 leading-snug font-semibold ${large ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>
           <Link to={`/destinations/${a.destinationSlug}`} className="after:absolute after:inset-0">

@@ -26,12 +26,13 @@ export const testimonials = [
   },
 ]
 
+// Short planning tips shown on the home page. Each one links to its destination page
+// (there is no separate article page, so no reading time is shown).
 export const articles = [
   {
     id: 'a1',
     title: 'Planning a first trip to Japan in maple season',
     excerpt: 'When the colours peak in Kyoto, how to beat the crowds at the famous temples, and the quieter ones worth the detour.',
-    readTime: 7,
     image: '1528360983277-13d401cdc186',
     destinationSlug: 'kyoto',
   },
@@ -39,7 +40,6 @@ export const articles = [
     id: 'a2',
     title: 'How to pace a high-altitude trip',
     excerpt: 'Why the first two days in Leh matter most, and how to build rest into an itinerary without losing momentum.',
-    readTime: 5,
     image: '1519681393784-d120267933ba',
     destinationSlug: 'ladakh',
   },
@@ -47,7 +47,6 @@ export const articles = [
     id: 'a3',
     title: 'Packing light for ten days in Europe',
     excerpt: 'A carry-on list that works from the Swiss Alps to the Aegean.',
-    readTime: 4,
     image: '1488646953014-85cb44e25828',
     destinationSlug: 'lauterbrunnen',
   },

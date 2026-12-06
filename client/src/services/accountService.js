@@ -41,7 +41,12 @@ export const changePassword = ({ currentPassword, newPassword }) =>
           return { message: 'Password changed.' }
         }),
       )
-    : http.patch('/auth/change-password', { currentPassword, newPassword })
+    : http.patch('/auth/change-password', { currentPassword, newPassword }).then((res) => {
+        // The server signs out every older token after a password change and sends a fresh one
+        // for this browser, so keep it (otherwise the next request would return 401).
+        if (res?.token) localStorage.setItem('voyara_token', res.token)
+        return res
+      })
 
 // --- Saved travellers (co-traveller profiles used at checkout) ----------
 

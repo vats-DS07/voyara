@@ -137,7 +137,7 @@ function PasswordForm() {
     try {
       await changePassword(form.values)
       form.reset()
-      notify('Password changed.', 'success')
+      notify('Password changed. Any other signed-in devices have been signed out.', 'success')
     } catch (err) {
       form.applyError(err)
     } finally {
